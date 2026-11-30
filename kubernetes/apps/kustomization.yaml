@@ -7,6 +7,7 @@ resources:
   - ./cert-manager/
   - ./cloudflare-ddns/
   - ./cnpg-system/
+  - ./dbgate/
   - ./default/
   - ./files/
   - ./flux-system/
@@ -14,6 +15,7 @@ resources:
   - ./grafana-operator/
   - ./openclaw/
   - ./istio-system/
+  - ./keda/
   - ./kite/
   - ./monitoring/
   - ./notopia/
