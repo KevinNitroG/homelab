@@ -1,10 +1,7 @@
 # Notopia webhook provisioning
 
-The Receiver is suspended and its token is deliberately absent. Before enabling it,
-generate a strong token privately and create a SOPS-encrypted Secret in `flux-system`
-named `notopia-webhook-token` with the key `token`. Add the encrypted file to this
-directory's kustomization, commit it, and only then remove `spec.suspend` from the
-Receiver. Never commit plaintext credentials. Configure a GitHub webhook for
+The Receiver uses the SOPS-encrypted `notopia-webhook-token` Secret in `flux-system`
+with the key `token`. Never commit plaintext credentials. Configure a GitHub webhook for
 `notopia-uit/notopia` with JSON content, push events, the same token as its secret,
 and a URL formed by appending the Receiver's reported webhook path directly to
 `https://flux-webhook.${PUBLIC_DOMAIN}`. The reported path already starts with
