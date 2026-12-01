@@ -151,6 +151,10 @@ apps/
 │   ├── tempo/                  # Distributed tracing
 │   └── repos/                  # HelmRepositories (grafana.helm, kube-prometheus-stack.oci, loki.oci, tempo.oci, prometheus-operator-crds.oci)
 │
+├── notopia/                    # Flux Kustomizations sourcing the Notopia repository
+│   ├── notopia-grafana.yaml     # Notopia GrafanaFolder and dashboards; depends on monitoring-grafana
+│   └── ...
+│
 ├── redpanda/                   # Redpanda streaming platform
 │   ├── redpanda.yaml           # Flux Kustomization → redpanda/redpanda/
 │   ├── kustomization.yaml

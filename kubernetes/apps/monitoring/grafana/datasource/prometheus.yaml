@@ -15,3 +15,8 @@ spec:
     access: proxy
     isDefault: true
     url: http://monitoring-kube-prometheus-prometheus:9090
+    jsonData:
+      timeInterval: 1m
+      exemplarTraceIdDestinations:
+        - name: traceID
+          datasourceUid: tempo

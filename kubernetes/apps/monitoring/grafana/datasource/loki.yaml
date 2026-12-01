@@ -18,6 +18,6 @@ spec:
       derivedFields:
         - name: TraceID
           url: $${__value.raw}
-          datasourceUid: Tempo
-          matcherRegex: (?:trace_id|traceid|trace)="([^"]+)"
-          urlFormat: "TraceID: {{__value.raw}}"
+          datasourceUid: tempo
+          matcherRegex: '(?:"[Tt]race_?[Ii][Dd]"\s*:\s*"|\b(?:[Tt]race_?[Ii][Dd]|trace)="?)([a-fA-F0-9]{32})\b'
+          urlDisplayLabel: View trace in Tempo

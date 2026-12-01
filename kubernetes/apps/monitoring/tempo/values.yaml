@@ -4,20 +4,48 @@ replicas: 1
 tempo:
   metricsGenerator:
     enabled: true
-    remoteWriteUrl: http://monitoring-kube-prometheus-prometheus.monitoring:9090/api/v1/write
-    processor:
-      service_graphs: {}
     storage:
       path: /var/tempo/metrics
+      remote_write:
+        - url: http://monitoring-kube-prometheus-prometheus.monitoring:9090/api/v1/write
+          send_exemplars: true
+
+  overrides:
+    defaults:
+      metrics_generator:
+        processors:
+          - span-metrics-count
+          - span-metrics-latency
+        max_active_series: 2000
+        processor:
+          span_metrics:
+            intrinsic_dimensions:
+              span_name: false
+            histogram_buckets: [0.002, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 180]
+            filter_policies:
+              - include:
+                  match_type: strict
+                  attributes:
+                    - key: resource.k8s.namespace.name
+                      value: notopia
+              - include:
+                  match_type: regex
+                  attributes:
+                    - key: kind
+                      value: '^SPAN_KIND_(SERVER|CONSUMER)$'
 
   liveStore:
     max_trace_idle: 10s
     max_block_duration: 30m
+    complete_block_concurrency: 1
 
   queryFrontend:
     search:
-      concurrent_jobs: 1000
+      concurrent_jobs: 4
       target_bytes_per_job: 104857600
+
+  querier:
+    max_concurrent_queries: 8
 
   retention: 24h
 
@@ -39,13 +67,17 @@ tempo:
 
   reportingEnabled: false
 
+  extraEnv:
+    - name: GOMEMLIMIT
+      value: 768MiB
+
   resources:
     requests:
       cpu: 100m
-      memory: 256Mi
+      memory: 512Mi
     limits:
       cpu: 500m
-      memory: 512Mi
+      memory: 1Gi
 
 persistence:
   enabled: true

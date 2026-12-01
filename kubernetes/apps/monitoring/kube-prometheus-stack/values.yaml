@@ -99,6 +99,8 @@ prometheus:
     enableAdminAPI: true
     scrapeInterval: 1m
     enableRemoteWriteReceiver: true
+    enableFeatures:
+      - exemplar-storage
     podMonitorSelectorNilUsesHelmValues: false
     # podMonitorNamespaceSelector: &prometheus-namespace-selector
     #   matchLabels:

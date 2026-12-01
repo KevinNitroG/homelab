@@ -6,3 +6,4 @@ resources:
   - ./notopia-infra.yaml
   - ./notopia-edge.yaml
   - ./notopia-apps.yaml
+  - ./notopia-grafana.yaml

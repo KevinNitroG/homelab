@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: notopia-grafana
+  namespace: flux-system
+spec:
+  interval: 12h
+  retryInterval: 1m
+  timeout: 1m
+  prune: true
+  wait: false
+  sourceRef:
+    kind: GitRepository
+    name: notopia
+    namespace: flux-system
+  path: deploy/k8s/clusters/homelab/grafana
+  dependsOn:
+    - name: monitoring-grafana

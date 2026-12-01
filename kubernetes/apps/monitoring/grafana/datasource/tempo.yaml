@@ -22,7 +22,12 @@ spec:
       tracesToLogsV2:
         customQuery: false
         datasourceUid: loki
-        filterBySpanID: true
         filterByTraceID: true
+        filterBySpanID: false
+        spanStartTimeShift: -30s
+        spanEndTimeShift: 30s
+        tags:
+          - key: service.name
+            value: service_name
       tracesToMetrics:
         datasourceUid: prometheus
