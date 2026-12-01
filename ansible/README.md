@@ -63,6 +63,36 @@ ansible-playbook playbooks/arch.yml -i inventory/hosts.yml --tags "tmux,neovim"
 ansible-playbook playbooks/site.yml -i inventory/hosts.yml
 ```
 
+### SSH Authorized Keys
+
+Run the standalone playbook against the homelab's `k3s_cluster` hosts:
+
+```bash
+ansible-playbook playbooks/authorized-keys.yml
+```
+
+By default, it adds the public keys from `github.com/ntgnguyen.keys` and
+`github.com/kevinnitrog.keys` to the SSH login user's `authorized_keys`.
+Existing keys are preserved, and running the playbook again does not duplicate
+keys. GitHub keys are fetched from each target host, which must be able to
+reach GitHub. If a managed key already exists with different options or a
+different comment, Ansible may update that entry.
+
+Override the target user, GitHub accounts, or custom public keys in inventory:
+
+```yaml
+authorized_keys_user: kevinnitro
+authorized_keys_github_users:
+  - ntgnguyen
+  - kevinnitrog
+authorized_keys_custom:
+  - "ssh-ed25519 AAAA... my-key"
+```
+
+Keys are added only: removing a key or account from these variables, or from
+GitHub, does not revoke a key previously installed. Review GitHub public keys
+before granting access.
+
 ## Roles
 
 | Role | Purpose | Tags |

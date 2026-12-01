@@ -1,0 +1,6 @@
+---
+authorized_keys_user: "{{ ansible_user | default(ansible_facts['user_id']) }}"
+authorized_keys_github_users:
+  - ntgnguyen
+  - kevinnitrog
+authorized_keys_custom: []
