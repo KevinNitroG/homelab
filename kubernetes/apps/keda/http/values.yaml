@@ -5,7 +5,13 @@ operator:
       cpu: 50m
 scaler:
   replicas: 1
+  resources:
+    requests:
+      cpu: 50m
 interceptor:
+  resources:
+    requests:
+      cpu: 150m
   replicas:
     min: 1
     max: 4

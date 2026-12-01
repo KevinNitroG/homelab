@@ -2,6 +2,8 @@
 # yaml-language-server: $schema=https://github.com/redpanda-data/redpanda-operator/raw/bd4604e3c6019caeaf9485930adb5e7e8d50c9be/charts/redpanda/chart/values.schema.json
 statefulset:
   replicas: 1
+  additionalRedpandaCmdFlags:
+    - --memory=1024M
   podAntiAffinity:
     type: soft
 
@@ -13,15 +15,12 @@ storage:
     size: 5Gi
 
 resources:
-  cpu:
-    cores: 1
-  memory:
-    container:
-      max: 1536Mi
-      min: 1Gi
-    redpanda:
-      memory: 1Gi
-      reserveMemory: 0
+  requests:
+    cpu: 50m
+    memory: 1Gi
+  limits:
+    cpu: "1"
+    memory: 1536Mi
 
 tls:
   enabled: false
