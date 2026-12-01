@@ -126,6 +126,11 @@ apps/
 │   ├── cnpg/                   # CNPG cluster, scheduledbackup, objectstore, secrets
 │   └── repos/                  # HelmRepository (kite.oci)
 │
+├── kube-system/                # Namespace-named infra apps (kube-system)
+│   ├── coredns.yaml            # Flux Kustomization → kube-system/coredns/
+│   ├── kustomization.yaml
+│   └── coredns/                # coredns-custom ConfigMap (k3s *.server custom DNS)
+│
 ├── monitoring/                 # Full observability stack
 │   ├── alloy.yaml              # Flux Kustomization → monitoring/alloy/
 │   ├── grafana.yaml            # Flux Kustomization → monitoring/grafana/
@@ -293,6 +298,7 @@ Arrows show dependency ordering, not a complete dependency list. Check each Flux
 | Add shared variables | `components/clustersettings/configmap.yaml` or `secret.sops.yaml` |
 | Deploy an app | Add its directory to `apps/kustomization.yaml` and define its workload Flux Kustomization under `apps/<app>/` |
 | Configure HTTP scale-to-zero | `apps/keda/` and the app's `httproute.yaml`, `interceptorroute.yaml`, and `scaledobject.yaml` |
+| Add a custom CoreDNS record | `apps/kube-system/coredns/coredns-custom.configmap.yaml` (`homelab.server` key) |
 
 ### Adding a New App
 

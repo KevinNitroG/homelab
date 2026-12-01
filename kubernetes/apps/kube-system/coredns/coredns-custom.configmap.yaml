@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/configmap.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  homelab.server: |
+    kevinnitro.id.vn:53 kev:53 {
+        errors
+        cache 30
+        hosts {
+            192.168.28.25 authentik.kev authentik.kevinnitro.id.vn
+            192.168.28.25 grafana.kev grafana.kevinnitro.id.vn
+            192.168.28.25 cloudbeaver.kev cloudbeaver.kevinnitro.id.vn
+            192.168.28.25 keycloak.kev keycloak.kevinnitro.id.vn
+            192.168.28.25 metube.kev metube.kevinnitro.id.vn
+            192.168.28.25 prometheus.kev prometheus.kevinnitro.id.vn
+            192.168.28.25 alertmanager.kev alertmanager.kevinnitro.id.vn
+            192.168.28.25 kite.kev kite.kevinnitro.id.vn
+            192.168.28.25 alloy.kev alloy.kevinnitro.id.vn
+            192.168.28.25 tempo.kev tempo.kevinnitro.id.vn
+            192.168.28.25 openclaw.kev openclaw.kevinnitro.id.vn
+            192.168.28.25 glance.kev glance.kevinnitro.id.vn
+            fallthrough
+        }
+        forward . /etc/resolv.conf
+    }

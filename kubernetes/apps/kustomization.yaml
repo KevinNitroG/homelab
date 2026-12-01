@@ -17,6 +17,7 @@ resources:
   - ./istio-system/
   - ./keda/
   - ./kite/
+  - ./kube-system/
   - ./monitoring/
   - ./notopia/
   - ./redpanda/
