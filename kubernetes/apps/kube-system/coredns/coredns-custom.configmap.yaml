@@ -23,6 +23,8 @@ data:
             192.168.28.25 tempo.kev tempo.kevinnitro.id.vn
             192.168.28.25 openclaw.kev openclaw.kevinnitro.id.vn
             192.168.28.25 glance.kev glance.kevinnitro.id.vn
+            192.168.28.25 notopia.kevinnitro.id.vn
+            192.168.28.25 notopia-api.kevinnitro.id.vn
             fallthrough
         }
         forward . /etc/resolv.conf
