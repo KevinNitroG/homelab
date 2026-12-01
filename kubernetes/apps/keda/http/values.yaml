@@ -1,4 +1,8 @@
 ---
+operator:
+  resources:
+    requests:
+      cpu: 50m
 scaler:
   replicas: 1
 interceptor:
