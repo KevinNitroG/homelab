@@ -9,7 +9,7 @@ spec:
   timeout: 1m
   prune: true
   wait: true
-  suspend: true
+  suspend: false
   sourceRef:
     kind: GitRepository
     name: notopia
