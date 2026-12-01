@@ -17,6 +17,7 @@ spec:
   path: deploy/k8s/clusters/homelab/apps
   dependsOn:
     - name: notopia-infra
+    - name: notopia-edge
   decryption:
     provider: sops
     secretRef:
