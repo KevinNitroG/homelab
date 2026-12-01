@@ -9,7 +9,7 @@ spec:
   timeout: 1m
   prune: true
   wait: false
-  suspend: true
+  suspend: false
   sourceRef:
     kind: GitRepository
     name: notopia
@@ -17,7 +17,6 @@ spec:
   path: deploy/k8s/clusters/homelab/apps
   dependsOn:
     - name: notopia-infra
-    - name: notopia-edge
   decryption:
     provider: sops
     secretRef:
