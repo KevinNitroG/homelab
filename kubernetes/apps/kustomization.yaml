@@ -18,6 +18,7 @@ resources:
   - ./keda/
   - ./kite/
   - ./monitoring/
+  - ./notopia/
   - ./redpanda/
   - ./reloader/
   - ./rustfs/
