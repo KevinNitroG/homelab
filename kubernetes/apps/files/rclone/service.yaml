@@ -5,6 +5,8 @@ kind: Service
 metadata:
   name: rclone-rclone
 spec:
+  type: NodePort
   ports:
     - name: webdav
       port: 8080
+      nodePort: 9800

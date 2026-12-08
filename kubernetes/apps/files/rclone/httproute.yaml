@@ -45,5 +45,5 @@ spec:
     - rclone.${LOCAL_DOMAIN}
   rules:
     - backendRefs:
-        - name: files-rclone
+        - name: rclone-rclone
           port: 8080
