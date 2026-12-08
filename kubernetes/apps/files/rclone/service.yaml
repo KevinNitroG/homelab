@@ -9,4 +9,4 @@ spec:
   ports:
     - name: webdav
       port: 8080
-      nodePort: 39800
+      nodePort: 30800
