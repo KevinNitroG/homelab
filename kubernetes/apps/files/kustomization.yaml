@@ -14,3 +14,4 @@ resources:
   - ./prowlarr.yaml
   - ./qbittorrent.yaml
   - ./bazarr.yaml
+  - ./recyclarr.yaml
