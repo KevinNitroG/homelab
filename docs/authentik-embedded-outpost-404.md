@@ -39,7 +39,7 @@ Revoking or replacing the duplicate API token is a configuration repair, not an 
 
 ## Current state of this cluster (December 12, 2026)
 
-**Resolved.** Upgrading alone did not fix it; the repair was removing the bootstrap token from the SOPS settings and revoking the stored database token. The Helm release is now on **2026.11.0**, and:
+**Resolved again on December 12.** The collision recurred: the bootstrap token was still configured in Git and a matching token remained in the database. The matching token was revoked and the bootstrap-token setting removed from GitOps. The Helm release is on **2026.11.0**. Verify after the next outpost refresh:
 
 - The outpost’s provider refresh returns `200` with `auth_via=secret_key` and `user=ak-outpost-...`.
 - Prometheus, Alertmanager, and Alloy now redirect to Authentik sign-in instead of returning `404`.
