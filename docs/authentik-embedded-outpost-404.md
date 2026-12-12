@@ -1,6 +1,6 @@
 # Authentik embedded outpost: why protected apps returned 404
 
-Investigated on November 24, 2026, on Authentik 2026.8.6. This is an incident note and recovery guide, not a record of a completed credential repair.
+Investigated on November 24, 2026, on Authentik 2026.8.6. Updated December 12, 2026, after the upstream issue was closed and this cluster was upgraded to 2026.11.0. This remains an incident note and recovery guide, not a record of a completed credential repair.
 
 ## What was broken?
 
@@ -29,14 +29,29 @@ The two status codes refer to **different requests**: `403` is Authentik rejecti
 
 ## Is this our configuration or an Authentik bug?
 
-**Both, but there’s no need to wait for an upstream fix.** We supplied the same value for two different credentials. Authentik allows that configuration and silently picks the wrong identity when they match. [Upstream issue #26125](https://github.com/goauthentik/authentik/issues/26125) reports the same `akadmin`/`403`/browser `404` pattern. The token collision described here was verified on **this** instance; it shouldn’t be assumed for every report with the same symptoms.
+**It is a configuration collision, confirmed upstream.** We supplied the same value for two different credentials. Authentik allows that configuration and silently picks the wrong identity when they match. It also doesn’t warn that a bootstrap token is masking the embedded outpost’s identity; that quiet failure is the upstream-side problem.
+
+[Upstream issue #26125](https://github.com/goauthentik/authentik/issues/26125) was closed as completed on December 8, 2026. The maintainer asked the reporter whether `AUTHENTIK_BOOTSTRAP_TOKEN` matched the secret key; the reporter confirmed it did and reported that using **different values fixed the issue**. The reporter had also reproduced the failure on 2026.8.5, 2026.8.7, and 2026.11.0.
+
+There is **no upstream code fix to wait for**: in 2026.11.0, API authentication still checks stored tokens before the embedded outpost’s secret-key credential, and no release changed that order. The token collision described here was verified on **this** instance; it shouldn’t be assumed for every report with the same symptoms.
 
 Revoking or replacing the duplicate API token is a configuration repair, not an authentication bypass. With distinct credentials, Authentik can resolve the outpost’s identity as intended. Don’t grant extra permissions to `akadmin`, disable the gateway’s auth policy, or roll back Authentik just to avoid this check.
+
+## Current state of this cluster (December 12, 2026)
+
+Upgrading did not repair it. The Helm release is now on **2026.11.0**, but:
+
+- `AUTHENTIK_BOOTSTRAP_TOKEN` is still set and its value still equals `AUTHENTIK_SECRET_KEY`.
+- The `authentik-bootstrap-token` API token for `akadmin` is still present in the database.
+- Prometheus still returns the Authentik `404`.
+- The outpost’s provider refresh still returns `403` for `akadmin` with `auth_via=api_token` in today’s logs.
+
+The Alloy repair **is** deployed: the `monitoring-alloy` Kustomization is ready, both Alloy HTTPRoutes exist, and the monitoring Kustomization includes `./alloy.yaml`.
 
 ## Recovery
 
 1. **Keep `AUTHENTIK_SECRET_KEY` unchanged for this repair.** Rotating it is a separate operation with effects on existing Authentik data and sessions. If the old bootstrap token was copied to another service or shared with anyone, that also exposed the server secret; plan a separate key rotation using Authentik’s version-specific guidance.
-2. **Check whether anything actually uses `authentik-bootstrap-token`.** In the Authentik admin interface, look under **Directory → Tokens and App passwords** for that exact token. If an integration uses it, migrate the integration to an independently generated API token with only the access it needs, and verify the integration still works. Then revoke the old token. If it’s unused, revoke it directly. You’re revoking a token, not deleting `akadmin` or changing the admin password.
+2. **Revoke the stored `authentik-bootstrap-token`.** This is the step that actually repairs the running instance. In the Authentik admin interface, look under **Directory → Tokens and App passwords** for that exact token. If an integration uses it, first migrate that integration to an independently generated API token with only the access it needs and verify it still works. Then revoke the old token. If it’s unused, revoke it directly. You’re revoking a token, not deleting `akadmin` or changing the admin password.
 3. **Remove the bootstrap token from GitOps if it isn’t needed for new installs.** Remove the `bootstrap_token` setting from [Authentik’s Helm values](../kubernetes/apps/authentik/authentik/values.yaml) and the corresponding `AUTHENTIK_BOOTSTRAP_TOKEN` entry from the [SOPS-managed settings Secret](../kubernetes/apps/authentik/authentik-clustersettings.secret.sops.yaml). If a fresh installation really needs a bootstrap API token, use a separately generated value. Don’t decrypt or copy either credential into logs, chat, or Git.
 
 **Why both changes?** The admin action fixes the **existing database record**. The GitOps change prevents a **future fresh install** from recreating the collision. Authentik skips bootstrapping an already configured instance, so changing or removing the environment variable by itself does not revoke or update the existing token.
@@ -68,4 +83,4 @@ kubectl get endpointslice -n monitoring \
 ## References
 
 - [Embedded outpost documentation](https://docs.goauthentik.io/add-secure-apps/outposts/embedded/) and [automated install settings](https://docs.goauthentik.io/install-config/automated-install/).
-- Authentik 2026.8.6 source: [embedded client sends the secret key](https://github.com/goauthentik/authentik/blob/version/2026.8.6/packages/ak-common/src/api.rs), [API authentication checks stored tokens first](https://github.com/goauthentik/authentik/blob/version/2026.8.6/authentik/api/authentication.py), and [proxy provider list requires an outpost service account](https://github.com/goauthentik/authentik/blob/version/2026.8.6/authentik/providers/proxy/api.py).
+- Authentik 2026.8.6 source: [embedded client sends the secret key](https://github.com/goauthentik/authentik/blob/version/2026.8.6/packages/ak-common/src/api.rs), [API authentication checks stored tokens first](https://github.com/goauthentik/authentik/blob/version/2026.8.6/authentik/api/authentication.py), and [proxy provider list requires an outpost service account](https://github.com/goauthentik/authentik/blob/version/2026.8.6/authentik/providers/proxy/api.py). The same token-first order is still present in [2026.11.0](https://github.com/goauthentik/authentik/blob/version/2026.11.0/authentik/api/authentication.py).
