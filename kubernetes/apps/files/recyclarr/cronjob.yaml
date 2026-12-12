@@ -28,7 +28,9 @@ spec:
                 - sync
               envFrom:
                 - secretRef:
-                    name: recyclarr-credentials
+                    name: sonarr-env
+                - secretRef:
+                    name: radarr-env
               resources:
                 requests:
                   cpu: 50m

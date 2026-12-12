@@ -4,6 +4,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: radarr
+  annotations:
+    reloader.stakater.com/auto: "true"
 spec:
   strategy:
     type: Recreate
@@ -27,6 +29,14 @@ spec:
           ports:
             - name: http
               containerPort: 7878
+          env:
+            - name: RADARR__LOG__DBENABLED
+              value: "False"
+            - name: RADARR__LOG__LEVEL
+              value: info
+          envFrom:
+            - secretRef:
+                name: radarr-env
           startupProbe:
             tcpSocket:
               port: http

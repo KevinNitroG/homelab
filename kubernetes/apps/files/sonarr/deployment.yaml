@@ -4,6 +4,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: sonarr
+  annotations:
+    reloader.stakater.com/auto: "true"
 spec:
   strategy:
     type: Recreate
@@ -27,6 +29,14 @@ spec:
           ports:
             - name: http
               containerPort: 8989
+          env:
+            - name: SONARR__LOG__DBENABLED
+              value: "False"
+            - name: SONARR__LOG__LEVEL
+              value: info
+          envFrom:
+            - secretRef:
+                name: sonarr-env
           startupProbe:
             tcpSocket:
               port: http

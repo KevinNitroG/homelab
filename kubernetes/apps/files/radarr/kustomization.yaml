@@ -7,4 +7,5 @@ resources:
   - ./httproute.yaml
   - ./config.pvc.yaml
   - ./deployment.yaml
+  - ./env.secret.sops.yaml
   - ./service.yaml

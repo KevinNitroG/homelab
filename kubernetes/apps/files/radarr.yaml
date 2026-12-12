@@ -17,6 +17,10 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./kubernetes/apps/files/radarr
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   postBuild:
     substituteFrom:
       - kind: Secret
