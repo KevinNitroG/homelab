@@ -10,7 +10,7 @@ sops = { age_key_file = "{{ config_root }}/secret/age.agekey" }
 "age" = "1.4.0"
 cmctl = "2.6.2"
 flux2 = "2.10.2"
-gh = "2.106.1"
+gh = "2.107.0"
 kustomize = "5.8.3"
 sops = "3.13.3"
 terraform = "1.17.3"
