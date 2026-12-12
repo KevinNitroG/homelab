@@ -18,6 +18,7 @@ spec:
     - filebrowser.${LOCAL_DOMAIN}
     - glance.${LOCAL_DOMAIN}
     - grafana.${LOCAL_DOMAIN}
+    - jellyfin.${LOCAL_DOMAIN}
     - kite.${LOCAL_DOMAIN}
     - metube.${LOCAL_DOMAIN}
     - prometheus.${LOCAL_DOMAIN}

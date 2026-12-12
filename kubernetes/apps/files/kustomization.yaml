@@ -15,4 +15,3 @@ resources:
   - ./qbittorrent.yaml
   - ./bazarr.yaml
   - ./recyclarr.yaml
-  - ./ui-credentials.yaml

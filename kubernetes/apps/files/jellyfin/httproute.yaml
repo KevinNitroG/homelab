@@ -9,7 +9,11 @@ spec:
     - name: default
       namespace: istio-system
       sectionName: http-wildcard
+    - name: default
+      namespace: istio-system
+      sectionName: http-wildcard-local
   hostnames:
+    - jellyfin.${LOCAL_DOMAIN}
     - jellyfin.${PUBLIC_DOMAIN}
   rules:
     - filters:
@@ -28,7 +32,11 @@ spec:
     - name: default
       namespace: istio-system
       sectionName: https-wildcard
+    - name: default
+      namespace: istio-system
+      sectionName: https-wildcard-local
   hostnames:
+    - jellyfin.${LOCAL_DOMAIN}
     - jellyfin.${PUBLIC_DOMAIN}
   rules:
     - backendRefs:
