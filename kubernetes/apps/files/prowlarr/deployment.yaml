@@ -1,3 +1,5 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -6,10 +8,12 @@ spec:
   strategy:
     type: Recreate
   selector:
-    matchLabels: {app: prowlarr}
+    matchLabels:
+      app: prowlarr
   template:
     metadata:
-      labels: {app: prowlarr}
+      labels:
+        app: prowlarr
     spec:
       nodeSelector:
         kubernetes.io/hostname: kevblink
@@ -24,25 +28,23 @@ spec:
             - name: http
               containerPort: 9696
           startupProbe:
-            tcpSocket: {port: http}
+            tcpSocket:
+              port: http
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
-            tcpSocket: {port: http}
+            tcpSocket:
+              port: http
           resources:
-            requests: {cpu: 20m, memory: 128Mi}
-            limits: {memory: 1Gi}
+            requests:
+              cpu: 20m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
           volumeMounts:
-            - {name: config, mountPath: /config}
+            - name: config
+              mountPath: /config
       volumes:
         - name: config
-          persistentVolumeClaim: {claimName: prowlarr-config}
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: prowlarr
-spec:
-  selector: {app: prowlarr}
-  ports:
-    - {name: http, port: 9696, targetPort: http}
+          persistentVolumeClaim:
+            claimName: prowlarr-config

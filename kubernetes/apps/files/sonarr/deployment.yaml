@@ -1,3 +1,5 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -6,10 +8,12 @@ spec:
   strategy:
     type: Recreate
   selector:
-    matchLabels: {app: sonarr}
+    matchLabels:
+      app: sonarr
   template:
     metadata:
-      labels: {app: sonarr}
+      labels:
+        app: sonarr
     spec:
       nodeSelector:
         kubernetes.io/hostname: kevblink
@@ -24,28 +28,28 @@ spec:
             - name: http
               containerPort: 8989
           startupProbe:
-            tcpSocket: {port: http}
+            tcpSocket:
+              port: http
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
-            tcpSocket: {port: http}
+            tcpSocket:
+              port: http
           resources:
-            requests: {cpu: 20m, memory: 128Mi}
-            limits: {memory: 1Gi}
+            requests:
+              cpu: 20m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
           volumeMounts:
-            - {name: config, mountPath: /config}
-            - {name: media, mountPath: /data}
+            - name: config
+              mountPath: /config
+            - name: media
+              mountPath: /data
       volumes:
         - name: config
-          persistentVolumeClaim: {claimName: sonarr-config}
+          persistentVolumeClaim:
+            claimName: sonarr-config
         - name: media
-          persistentVolumeClaim: {claimName: media}
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: sonarr
-spec:
-  selector: {app: sonarr}
-  ports:
-    - {name: http, port: 8989, targetPort: http}
+          persistentVolumeClaim:
+            claimName: media

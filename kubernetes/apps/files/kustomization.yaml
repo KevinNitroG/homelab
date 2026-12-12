@@ -9,4 +9,8 @@ resources:
   - ./rclone.yaml
   - ./media-storage.yaml
   - ./jellyfin.yaml
-  - ./media-apps.yaml
+  - ./sonarr.yaml
+  - ./radarr.yaml
+  - ./prowlarr.yaml
+  - ./qbittorrent.yaml
+  - ./bazarr.yaml
