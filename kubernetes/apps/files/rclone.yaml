@@ -11,6 +11,8 @@ spec:
   timeout: 1m
   prune: true
   wait: true
+  dependsOn:
+    - name: files-files-storage
   sourceRef:
     kind: GitRepository
     name: flux-system

@@ -12,7 +12,7 @@ spec:
   prune: true
   wait: true
   dependsOn:
-    - name: files-media-storage
+    - name: files-files-storage
   sourceRef:
     kind: GitRepository
     name: flux-system
