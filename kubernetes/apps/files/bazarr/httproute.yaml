@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: bazarr-http
+spec:
+  parentRefs:
+    - name: default
+      namespace: istio-system
+      sectionName: http-wildcard
+  hostnames:
+    - bazarr.${PUBLIC_DOMAIN}
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: bazarr-https
+spec:
+  parentRefs:
+    - name: default
+      namespace: istio-system
+      sectionName: https-wildcard
+  hostnames:
+    - bazarr.${PUBLIC_DOMAIN}
+  rules:
+    - backendRefs:
+        - name: bazarr
+          port: 6767
