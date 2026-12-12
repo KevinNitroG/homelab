@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: bazarr
-          image: ghcr.io/lavx/bazarr:2.7.2
+          image: ghcr.io/lavx/bazarr:2.8.0
           command:
             - python
             - docker/supervisor.py
