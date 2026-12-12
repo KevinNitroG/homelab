@@ -1,7 +1,7 @@
 ---
 # K3s cluster variables
 k3s_version: "v1.37.3+k3s1"
-flux_version: "2.10.1"
+flux_version: "2.10.2"
 
 github_owner: KevinNitroG
 github_repo: homelab
