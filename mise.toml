@@ -6,7 +6,7 @@ SOPS_AGE_KEY_FILE = "{{ config_root }}/secret/age.agekey"
 sops = { age_key_file = "{{ config_root }}/secret/age.agekey" }
 
 [tools]
-"github:cloudnative-pg/cloudnative-pg" = "1.30.2" # !R
+"github:cloudnative-pg/cloudnative-pg" = "1.31.0" # !R
 "age" = "1.4.0"
 cmctl = "2.6.2"
 flux2 = "2.10.2"
