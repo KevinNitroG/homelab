@@ -5,9 +5,11 @@ kind: Service
 metadata:
   name: jellyfin
 spec:
+  type: NodePort
   selector:
     app: jellyfin
   ports:
     - name: http
       port: 8096
       targetPort: http
+      nodePort: 30096
