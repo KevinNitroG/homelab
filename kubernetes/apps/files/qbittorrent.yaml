@@ -17,3 +17,7 @@ spec:
     kind: GitRepository
     name: flux-system
   path: ./kubernetes/apps/files/qbittorrent
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
