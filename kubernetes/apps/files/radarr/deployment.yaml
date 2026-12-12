@@ -54,12 +54,12 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /config
-            - name: media
+            - name: files-data
               mountPath: /data
       volumes:
         - name: config
           persistentVolumeClaim:
             claimName: radarr-config
-        - name: media
+        - name: files-data
           persistentVolumeClaim:
-            claimName: media
+            claimName: files-data

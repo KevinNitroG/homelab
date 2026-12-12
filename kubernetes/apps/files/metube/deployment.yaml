@@ -17,13 +17,14 @@ spec:
           ports:
             - containerPort: 8081
           volumeMounts:
-            - name: &downloads metube-downloads
+            - name: &downloads files-data
               mountPath: /downloads/
+              subPath: metube
           envFrom:
             - secretRef:
                 name: metube-env
       volumes:
         - name: *downloads
           persistentVolumeClaim:
-            claimName: *downloads
+            claimName: files-data
   selector: {}

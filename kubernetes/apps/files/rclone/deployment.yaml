@@ -43,10 +43,8 @@ spec:
                   name: rclone-webdav
                   key: RCLONE_PASS
           volumeMounts:
-            - name: &aria2 aria2-downloads
-              mountPath: /data/aria2
-            - name: &metube metube-downloads
-              mountPath: /data/metube
+            - name: &data files-data
+              mountPath: /data
           livenessProbe:
             tcpSocket:
               port: webdav
@@ -58,10 +56,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
       volumes:
-        - name: *aria2
+        - name: *data
           persistentVolumeClaim:
-            claimName: *aria2
-        - name: *metube
-          persistentVolumeClaim:
-            claimName: *metube
+            claimName: files-data
   selector: {}

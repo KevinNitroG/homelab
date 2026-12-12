@@ -7,6 +7,7 @@ resources:
   - ./filebrowser.yaml
   - ./metube.yaml
   - ./rclone.yaml
+  - ./files-storage.yaml
   - ./media-storage.yaml
   - ./jellyfin.yaml
   - ./sonarr.yaml

@@ -31,10 +31,8 @@ spec:
               subPath: config.yaml
             - name: &database filebrowser-database
               mountPath: /database/
-            - name: &aria2 aria2-downloads
-              mountPath: /srv/aria2/
-            - name: &metube metube-downloads
-              mountPath: /srv/metube/
+            - name: &data files-data
+              mountPath: /srv/
       volumes:
         - name: *config
           configMap:
@@ -42,10 +40,7 @@ spec:
         - name: *database
           persistentVolumeClaim:
             claimName: *database
-        - name: *aria2
+        - name: *data
           persistentVolumeClaim:
-            claimName: *aria2
-        - name: *metube
-          persistentVolumeClaim:
-            claimName: *metube
+            claimName: files-data
   selector: {}

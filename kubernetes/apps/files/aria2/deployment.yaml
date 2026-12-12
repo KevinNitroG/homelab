@@ -34,13 +34,14 @@ spec:
           volumeMounts:
             - name: &config aria2-config
               mountPath: /config/
-            - name: &downloads aria2-downloads
+            - name: &downloads files-data
               mountPath: /downloads/
+              subPath: aria2
       volumes:
         - name: *config
           persistentVolumeClaim:
             claimName: *config
         - name: *downloads
           persistentVolumeClaim:
-            claimName: *downloads
+            claimName: files-data
   selector: {}
