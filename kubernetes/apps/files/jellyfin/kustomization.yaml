@@ -7,4 +7,5 @@ resources:
   - ./credentials.secret.sops.yaml
   - ./config.pvc.yaml
   - ./deployment.yaml
+  - ./httproute.yaml
   - ./service.yaml
