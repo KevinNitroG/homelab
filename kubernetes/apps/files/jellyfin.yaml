@@ -13,6 +13,7 @@ spec:
   wait: true
   dependsOn:
     - name: files-files-storage
+    - name: kube-system-intel-gpu-plugin
   sourceRef:
     kind: GitRepository
     name: flux-system

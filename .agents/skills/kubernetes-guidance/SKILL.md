@@ -128,6 +128,7 @@ apps/
 │
 ├── kube-system/                # Namespace-named infra apps (kube-system)
 │   ├── coredns.yaml            # Flux Kustomization → kube-system/coredns/
+│   ├── intel-gpu-plugin.yaml   # Flux Kustomization → kube-system/intel-gpu-plugin/
 │   ├── kustomization.yaml
 │   └── coredns/                # coredns-custom ConfigMap (k3s *.server custom DNS)
 │
@@ -282,6 +283,7 @@ cert-manager
         └── kite-cnpg → kite-kite
 
 keda-core → keda-http
+kube-system-intel-gpu-plugin → files-jellyfin (Jellyfin requests gpu.intel.com/i915 on kevblink)
 keda-http + keda-grant → files-filebrowser, dbgate-dbgate, glance-glance, kite-kite, redpanda-redpanda
 ```
 
