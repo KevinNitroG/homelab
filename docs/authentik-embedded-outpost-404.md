@@ -1,6 +1,6 @@
 # Authentik embedded outpost: why protected apps returned 404
 
-Investigated on November 24, 2026, on Authentik 2026.8.6. Updated December 12, 2026, after the upstream issue was closed and this cluster was upgraded to 2026.11.0. This remains an incident note and recovery guide, not a record of a completed credential repair.
+Investigated on November 24, 2026, on Authentik 2026.8.6. Updated December 12, 2026: the upstream issue was closed, the token collision was repaired on this cluster, and a second, similar 404 affecting media apps was resolved.
 
 ## What was broken?
 
@@ -39,14 +39,28 @@ Revoking or replacing the duplicate API token is a configuration repair, not an 
 
 ## Current state of this cluster (December 12, 2026)
 
-Upgrading did not repair it. The Helm release is now on **2026.11.0**, but:
+**Resolved.** Upgrading alone did not fix it; the repair was removing the bootstrap token from the SOPS settings and revoking the stored database token. The Helm release is now on **2026.11.0**, and:
 
-- `AUTHENTIK_BOOTSTRAP_TOKEN` is still set and its value still equals `AUTHENTIK_SECRET_KEY`.
-- The `authentik-bootstrap-token` API token for `akadmin` is still present in the database.
-- Prometheus still returns the Authentik `404`.
-- The outpost’s provider refresh still returns `403` for `akadmin` with `auth_via=api_token` in today’s logs.
+- The outpost’s provider refresh returns `200` with `auth_via=secret_key` and `user=ak-outpost-...`.
+- Prometheus, Alertmanager, and Alloy now redirect to Authentik sign-in instead of returning `404`.
+- The Alloy repair is deployed: the `monitoring-alloy` Kustomization is ready, both Alloy HTTPRoutes exist, and the monitoring Kustomization includes `./alloy.yaml`.
 
-The Alloy repair **is** deployed: the `monitoring-alloy` Kustomization is ready, both Alloy HTTPRoutes exist, and the monitoring Kustomization includes `./alloy.yaml`.
+### Follow-up: media apps had the same 404 for a different reason
+
+Bazarr, qBittorrent, Sonarr, Radarr, and Prowlarr returned the same Authentik `404` even after the outpost was healthy. Their proxy providers and applications existed, but **none were assigned to the embedded outpost**. The `gateway-media` AuthorizationPolicy sent those hosts to Authentik, while the outpost had no matching app loaded.
+
+The five providers were assigned to the embedded outpost with `ak shell`:
+
+```python
+from authentik.outposts.models import Outpost
+from authentik.providers.proxy.models import ProxyProvider
+
+names = ["bazarr", "qbittorrent", "radarr", "sonarr", "prowlarr"]
+outpost = Outpost.objects.get(managed="goauthentik.io/outposts/embedded")
+outpost.providers.add(*ProxyProvider.objects.filter(name__in=names))
+```
+
+All five now redirect (`302`) to Authentik sign-in. **Operational rule:** creating an Authentik application/provider is not enough. Any host added to an Authentik `AuthorizationPolicy` must also have its proxy provider assigned to the embedded outpost, or it returns this `404`.
 
 ## Recovery
 

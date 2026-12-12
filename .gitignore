@@ -2,3 +2,4 @@ kubernetes/**/*secret.yaml
 secret/*
 !secret/.gitkeep
 !secret/encrypted_age.agekey
+tmp/

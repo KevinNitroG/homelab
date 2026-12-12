@@ -23,6 +23,12 @@ data:
             192.168.28.25 tempo.kev tempo.kevinnitro.id.vn
             192.168.28.25 openclaw.kev openclaw.kevinnitro.id.vn
             192.168.28.25 glance.kev glance.kevinnitro.id.vn
+            192.168.28.25 sonarr.kev sonarr.kevinnitro.id.vn
+            192.168.28.25 radarr.kev radarr.kevinnitro.id.vn
+            192.168.28.25 prowlarr.kev prowlarr.kevinnitro.id.vn
+            192.168.28.25 bazarr.kev bazarr.kevinnitro.id.vn
+            192.168.28.25 qbittorrent.kev qbittorrent.kevinnitro.id.vn
+            192.168.28.25 jellyfin.kev jellyfin.kevinnitro.id.vn
             192.168.28.25 notopia.kevinnitro.id.vn
             192.168.28.25 notopia-api.kevinnitro.id.vn
             fallthrough
