@@ -5,5 +5,10 @@ kind: Kustomization
 namespace: files
 resources:
   - ./credentials.secret.sops.yaml
-  - ./config.configmap.yaml
   - ./cronjob.yaml
+configMapGenerator:
+  - name: recyclarr-config
+    files:
+      - recyclarr.yml
+generatorOptions:
+  disableNameSuffixHash: true
