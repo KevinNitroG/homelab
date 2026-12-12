@@ -9,7 +9,6 @@ labels:
 resources:
   - ./config.pvc.yaml
   - ./deployment.yaml
-  - ./downloads.pvc.yaml
   - ./env.secret.sops.yaml
   - ./httproute.yaml
   - ./service.yaml
