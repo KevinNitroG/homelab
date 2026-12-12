@@ -9,3 +9,4 @@ resources:
   - ./rclone.yaml
   - ./media-storage.yaml
   - ./jellyfin.yaml
+  - ./media-apps.yaml

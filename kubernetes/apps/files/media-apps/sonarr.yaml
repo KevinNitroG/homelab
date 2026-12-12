@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sonarr
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: sonarr}
+  template:
+    metadata:
+      labels: {app: sonarr}
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: kevblink
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: sonarr
+          image: ghcr.io/home-operations/sonarr:5.0.0.2941
+          ports:
+            - name: http
+              containerPort: 8989
+          startupProbe:
+            tcpSocket: {port: http}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket: {port: http}
+          resources:
+            requests: {cpu: 20m, memory: 128Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: config, mountPath: /config}
+            - {name: media, mountPath: /data}
+      volumes:
+        - name: config
+          persistentVolumeClaim: {claimName: sonarr-config}
+        - name: media
+          persistentVolumeClaim: {claimName: media}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sonarr
+spec:
+  selector: {app: sonarr}
+  ports:
+    - {name: http, port: 8989, targetPort: http}

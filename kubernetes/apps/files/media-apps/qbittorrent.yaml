@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qbittorrent
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: qbittorrent}
+  template:
+    metadata:
+      labels: {app: qbittorrent}
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: kevblink
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: qbittorrent
+          image: ghcr.io/home-operations/qbittorrent:5.3.0
+          ports:
+            - name: http
+              containerPort: 8080
+          startupProbe:
+            tcpSocket: {port: http}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket: {port: http}
+          resources:
+            requests: {cpu: 20m, memory: 128Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: config, mountPath: /config}
+            - {name: media, mountPath: /data}
+      volumes:
+        - name: config
+          persistentVolumeClaim: {claimName: qbittorrent-config}
+        - name: media
+          persistentVolumeClaim: {claimName: media}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qbittorrent
+spec:
+  selector: {app: qbittorrent}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
