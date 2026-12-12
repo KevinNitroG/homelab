@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: radarr
-          image: ghcr.io/home-operations/radarr:7.0.3.10918
+          image: ghcr.io/home-operations/radarr:7.1.0.10948
           ports:
             - name: http
               containerPort: 7878
