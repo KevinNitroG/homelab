@@ -76,16 +76,16 @@ radarr:
       qualities:
         - name: WEBDL-1080p
           min: 10
-          max: 100
-          preferred: 100
+          max: 208
+          preferred: 208
         - name: WEBRip-1080p
           min: 10
-          max: 100
-          preferred: 100
+          max: 208
+          preferred: 208
         - name: Bluray-1080p
           min: 10
-          max: 100
-          preferred: 100
+          max: 208
+          preferred: 208
         - name: WEBDL-2160p
           min: 20
           max: 208
