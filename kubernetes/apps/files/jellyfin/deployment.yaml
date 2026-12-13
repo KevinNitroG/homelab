@@ -64,7 +64,6 @@ spec:
             - name: files-data
               mountPath: /media
               subPath: media
-              readOnly: true
       volumes:
         - name: config
           persistentVolumeClaim:
