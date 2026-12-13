@@ -18,9 +18,31 @@ sonarr:
           - name: WEBRip-2160p
           - name: HDTV-2160p
           - name: Bluray-1080p
-          - name: WEBDL-1080p
-          - name: WEBRip-1080p
-          - name: HDTV-1080p
+          - name: WEB 1080p
+            qualities:
+              - HDTV-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+        reset_unmatched_scores:
+          enabled: true
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f
+        name: Homelab Anime 1080p+2160p
+        quality_definition:
+          type: anime
+        upgrade:
+          allowed: false
+        min_format_score: 0
+        qualities:
+          - name: Bluray-2160p
+          - name: WEBDL-2160p
+          - name: WEBRip-2160p
+          - name: HDTV-2160p
+          - name: Bluray-1080p
+          - name: WEB 1080p
+            qualities:
+              - HDTV-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
         reset_unmatched_scores:
           enabled: true
     custom_formats:
@@ -36,11 +58,6 @@ sonarr:
             score: 10
       - trash_ids:
           - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
-        assign_scores_to:
-          - name: Homelab 1080p+2160p
-            score: -10000
-      - trash_ids:
-          - 9c14d194486c4014d422adc64092d794 # Dubs Only
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: -10000
@@ -89,9 +106,29 @@ radarr:
           - name: WEBRip-2160p
           - name: HDTV-2160p
           - name: Bluray-1080p
-          - name: WEBDL-1080p
-          - name: WEBRip-1080p
-          - name: HDTV-1080p
+          - name: WEB 1080p
+            qualities:
+              - HDTV-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+        reset_unmatched_scores:
+          enabled: true
+      - trash_id: 722b624f9af1e492284c4bc842153a38
+        name: Homelab Anime 1080p+2160p
+        upgrade:
+          allowed: false
+        min_format_score: 0
+        qualities:
+          - name: Bluray-2160p
+          - name: WEBDL-2160p
+          - name: WEBRip-2160p
+          - name: HDTV-2160p
+          - name: Bluray-1080p
+          - name: WEB 1080p
+            qualities:
+              - HDTV-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
         reset_unmatched_scores:
           enabled: true
     custom_formats:
