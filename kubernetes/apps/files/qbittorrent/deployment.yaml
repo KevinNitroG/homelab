@@ -38,6 +38,10 @@ spec:
           readinessProbe:
             tcpSocket:
               port: http
+          livenessProbe:
+            tcpSocket:
+              port: http
+            failureThreshold: 6
           resources:
             requests:
               cpu: 20m

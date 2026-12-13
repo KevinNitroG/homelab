@@ -33,13 +33,29 @@ spec:
             - name: PROWLARR__SERVER__ALLOWEDHOSTS
               value: prowlarr.${PUBLIC_DOMAIN},prowlarr.${LOCAL_DOMAIN},192.168.28.25,prowlarr.files.svc.cluster.local
           startupProbe:
-            tcpSocket:
+            httpGet:
+              path: /ping
               port: http
+              httpHeaders:
+                - name: Host
+                  value: prowlarr.${PUBLIC_DOMAIN}
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /ping
               port: http
+              httpHeaders:
+                - name: Host
+                  value: prowlarr.${PUBLIC_DOMAIN}
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: prowlarr.${PUBLIC_DOMAIN}
+            failureThreshold: 6
           resources:
             requests:
               cpu: 20m

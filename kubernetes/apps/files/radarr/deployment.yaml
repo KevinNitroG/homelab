@@ -42,13 +42,29 @@ spec:
             - secretRef:
                 name: radarr-env
           startupProbe:
-            tcpSocket:
+            httpGet:
+              path: /ping
               port: http
+              httpHeaders:
+                - name: Host
+                  value: radarr.${PUBLIC_DOMAIN}
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /ping
               port: http
+              httpHeaders:
+                - name: Host
+                  value: radarr.${PUBLIC_DOMAIN}
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: radarr.${PUBLIC_DOMAIN}
+            failureThreshold: 6
           resources:
             requests:
               cpu: 20m

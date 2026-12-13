@@ -63,6 +63,34 @@
             - title: Filebrowser
               url: https://filebrowser.kevinnitro.id.vn
               icon: sh:file-browser
+            - title: Sonarr
+              check-url: http://sonarr.files:8989/ping
+              url: https://sonarr.kevinnitro.id.vn
+              icon: sh:sonarr
+            - title: Radarr
+              check-url: http://radarr.files:7878/ping
+              url: https://radarr.kevinnitro.id.vn
+              icon: sh:radarr
+            - title: Prowlarr
+              check-url: http://prowlarr.files:9696/ping
+              url: https://prowlarr.kevinnitro.id.vn
+              icon: sh:prowlarr
+            - title: Bazarr
+              check-url: https://bazarr.kevinnitro.id.vn/api/system/ping
+              url: https://bazarr.kevinnitro.id.vn
+              icon: sh:bazarr
+            - title: qBittorrent
+              check-url: http://qbittorrent.files:8080/
+              url: https://qbittorrent.kevinnitro.id.vn
+              icon: sh:qbittorrent
+            - title: Seerr
+              check-url: http://seerr.files/api/v1/status
+              url: https://seerr.kevinnitro.id.vn
+              icon: sh:seerr
+            - title: Jellyfin
+              check-url: http://jellyfin.files:8096/health
+              url: https://jellyfin.kevinnitro.id.vn
+              icon: sh:jellyfin
             - title: Rclone
               check-url: http://rclone-rclone.files:8080/
               url: https://rclone.kevinnitro.id.vn

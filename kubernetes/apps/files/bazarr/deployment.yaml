@@ -39,13 +39,29 @@ spec:
             - name: BAZARR_ALLOWED_HOSTS
               value: bazarr.${PUBLIC_DOMAIN},bazarr.${LOCAL_DOMAIN}
           startupProbe:
-            tcpSocket:
+            httpGet:
+              path: /api/system/ping
               port: http
+              httpHeaders:
+                - name: Host
+                  value: bazarr.${PUBLIC_DOMAIN}
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /api/system/ping
               port: http
+              httpHeaders:
+                - name: Host
+                  value: bazarr.${PUBLIC_DOMAIN}
+          livenessProbe:
+            httpGet:
+              path: /api/system/ping
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: bazarr.${PUBLIC_DOMAIN}
+            failureThreshold: 6
           resources:
             requests:
               cpu: 20m
