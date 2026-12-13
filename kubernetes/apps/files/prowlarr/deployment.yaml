@@ -30,6 +30,8 @@ spec:
           env:
             - name: TZ
               value: ${TIMEZONE}
+            - name: PROWLARR__SERVER__ALLOWEDHOSTS
+              value: prowlarr.${PUBLIC_DOMAIN},prowlarr.${LOCAL_DOMAIN},192.168.28.25,prowlarr.files.svc.cluster.local
           startupProbe:
             tcpSocket:
               port: http
