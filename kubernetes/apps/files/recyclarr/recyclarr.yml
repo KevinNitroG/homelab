@@ -51,6 +51,31 @@ radarr:
     delete_old_custom_formats: false
     quality_definition:
       type: movie
+      qualities:
+        - name: WEBDL-1080p
+          min: 10
+          max: 100
+          preferred: 100
+        - name: WEBRip-1080p
+          min: 10
+          max: 100
+          preferred: 100
+        - name: Bluray-1080p
+          min: 10
+          max: 100
+          preferred: 100
+        - name: WEBDL-2160p
+          min: 20
+          max: 208
+          preferred: 208
+        - name: WEBRip-2160p
+          min: 20
+          max: 208
+          preferred: 208
+        - name: Bluray-2160p
+          min: 20
+          max: 208
+          preferred: 208
     quality_profiles:
       - name: Homelab 1080p+2160p
         language: Original
