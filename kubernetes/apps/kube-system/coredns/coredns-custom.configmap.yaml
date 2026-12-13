@@ -7,30 +7,31 @@ metadata:
   namespace: kube-system
 data:
   homelab.server: |
-    kevinnitro.id.vn:53 kev:53 {
+    ${PUBLIC_DOMAIN}:53 ${LOCAL_DOMAIN}:53 {
         errors
         cache 30
         hosts {
-            192.168.28.25 authentik.kev authentik.kevinnitro.id.vn
-            192.168.28.25 grafana.kev grafana.kevinnitro.id.vn
-            192.168.28.25 cloudbeaver.kev cloudbeaver.kevinnitro.id.vn
-            192.168.28.25 keycloak.kev keycloak.kevinnitro.id.vn
-            192.168.28.25 metube.kev metube.kevinnitro.id.vn
-            192.168.28.25 prometheus.kev prometheus.kevinnitro.id.vn
-            192.168.28.25 alertmanager.kev alertmanager.kevinnitro.id.vn
-            192.168.28.25 kite.kev kite.kevinnitro.id.vn
-            192.168.28.25 alloy.kev alloy.kevinnitro.id.vn
-            192.168.28.25 tempo.kev tempo.kevinnitro.id.vn
-            192.168.28.25 openclaw.kev openclaw.kevinnitro.id.vn
-            192.168.28.25 glance.kev glance.kevinnitro.id.vn
-            192.168.28.25 sonarr.kev sonarr.kevinnitro.id.vn
-            192.168.28.25 radarr.kev radarr.kevinnitro.id.vn
-            192.168.28.25 prowlarr.kev prowlarr.kevinnitro.id.vn
-            192.168.28.25 bazarr.kev bazarr.kevinnitro.id.vn
-            192.168.28.25 qbittorrent.kev qbittorrent.kevinnitro.id.vn
-            192.168.28.25 jellyfin.kev jellyfin.kevinnitro.id.vn
-            192.168.28.25 notopia.kevinnitro.id.vn
-            192.168.28.25 notopia-api.kevinnitro.id.vn
+            ${LAN_IP_1} authentik.${LOCAL_DOMAIN} authentik.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} grafana.${LOCAL_DOMAIN} grafana.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} cloudbeaver.${LOCAL_DOMAIN} cloudbeaver.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} keycloak.${LOCAL_DOMAIN} keycloak.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} metube.${LOCAL_DOMAIN} metube.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} prometheus.${LOCAL_DOMAIN} prometheus.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} alertmanager.${LOCAL_DOMAIN} alertmanager.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} kite.${LOCAL_DOMAIN} kite.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} alloy.${LOCAL_DOMAIN} alloy.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} tempo.${LOCAL_DOMAIN} tempo.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} openclaw.${LOCAL_DOMAIN} openclaw.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} glance.${LOCAL_DOMAIN} glance.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} sonarr.${LOCAL_DOMAIN} sonarr.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} radarr.${LOCAL_DOMAIN} radarr.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} prowlarr.${LOCAL_DOMAIN} prowlarr.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} bazarr.${LOCAL_DOMAIN} bazarr.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} qbittorrent.${LOCAL_DOMAIN} qbittorrent.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} jellyfin.${LOCAL_DOMAIN} jellyfin.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} seerr.${LOCAL_DOMAIN} seerr.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} notopia.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} notopia-api.${PUBLIC_DOMAIN}
             fallthrough
         }
         forward . /etc/resolv.conf

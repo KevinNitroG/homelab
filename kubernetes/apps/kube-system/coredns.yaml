@@ -12,8 +12,16 @@ spec:
   prune: true
   wait: true
   force: true
+  dependsOn:
+    - name: clustersettings
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   path: kubernetes/apps/kube-system/coredns/
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: clustersetting
+      - kind: ConfigMap
+        name: clustersetting
