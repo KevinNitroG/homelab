@@ -1,0 +1,7 @@
+---
+fullnameOverride: seerr
+serviceAccount:
+  automount: false
+config:
+  persistence:
+    existingClaim: seerr-config

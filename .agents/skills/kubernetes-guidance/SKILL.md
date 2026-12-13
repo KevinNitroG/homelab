@@ -76,11 +76,12 @@ apps/
 │   ├── kustomization.yaml
 │   └── gateway/                # Gateway API experimental-install.yaml
 │
-├── files/                      # File Browser, MeTube, aria2, and rclone
+├── files/                      # File services and media applications
 │   ├── filebrowser.yaml        # Flux Kustomization → files/filebrowser/
 │   ├── filebrowser/            # Deployment, Service, HTTPRoute, KEDA resources
 │   ├── aria2.yaml, metube.yaml, rclone.yaml
 │   ├── recyclarr/              # Official Helm CronJob, chart values and Sonarr/Radarr profiles
+│   ├── seerr.yaml, seerr/      # Seerr HelmRelease, persistent config, and public/local HTTPRoutes
 │   └── kustomization.yaml
 │
 ├── glance/                     # Glance dashboard
@@ -317,6 +318,10 @@ Arrows show dependency ordering, not a complete dependency list. Check each Flux
 6. Add to `apps/kustomization.yaml` resources list
 7. Add the namespace to `cluster/namespaces.yaml`
 8. Include `components: [../../components/clustersettings/]` in the app kustomization.yaml if the app needs shared config
+
+### Helm Values ConfigMaps
+
+Generate Helm values ConfigMaps with Kustomize's default hash suffix and add a `kustomizeconfig.yaml` nameReference for ConfigMap and Secret references at `HelmRelease` path `spec/valuesFrom/name` (see `apps/kite/kite/`). Kustomize then updates the HelmRelease reference when values change, without a reloader. References embedded inside a generated values file are not rewritten; keep those separately generated ConfigMaps' names stable when necessary, as with `recyclarr-config`.
 
 ## SOPS Encryption/Decryption
 

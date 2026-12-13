@@ -10,8 +10,10 @@ configMapGenerator:
   - name: recyclarr-config
     files:
       - recyclarr.yml
+    options:
+      disableNameSuffixHash: true
   - name: recyclarr-helm-values
     files:
       - values.yaml
-generatorOptions:
-  disableNameSuffixHash: true
+configurations:
+  - ./kustomizeconfig.yaml
