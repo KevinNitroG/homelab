@@ -1,0 +1,27 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/v9.1.0/charts/recyclarr/values.schema.json
+controller:
+  kind: CronJob
+cronJob:
+  schedule: "0 3 * * *"
+  backoffLimit: 2
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+configs:
+  existingConfigMap: recyclarr-config
+envFrom:
+  - secretRef:
+      name: sonarr-env
+  - secretRef:
+      name: radarr-env
+persistence:
+  state:
+    storageClass: local-path
+nodeSelector:
+  kubernetes.io/hostname: kevblink
+resources:
+  requests:
+    cpu: 50m
+    memory: 256Mi
+  limits:
+    memory: 512Mi

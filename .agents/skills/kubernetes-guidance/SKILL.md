@@ -80,6 +80,7 @@ apps/
 │   ├── filebrowser.yaml        # Flux Kustomization → files/filebrowser/
 │   ├── filebrowser/            # Deployment, Service, HTTPRoute, KEDA resources
 │   ├── aria2.yaml, metube.yaml, rclone.yaml
+│   ├── recyclarr/              # Official Helm CronJob, chart values and Sonarr/Radarr profiles
 │   └── kustomization.yaml
 │
 ├── glance/                     # Glance dashboard
