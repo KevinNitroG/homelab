@@ -36,6 +36,8 @@ spec:
               value: "False"
             - name: RADARR__LOG__LEVEL
               value: info
+            - name: RADARR__SERVER__ALLOWEDHOSTS
+              value: radarr.${PUBLIC_DOMAIN},radarr.${LOCAL_DOMAIN},192.168.28.25,radarr.files.svc.cluster.local
           envFrom:
             - secretRef:
                 name: radarr-env

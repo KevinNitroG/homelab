@@ -37,7 +37,7 @@ spec:
             - name: TZ
               value: ${TIMEZONE}
             - name: BAZARR_ALLOWED_HOSTS
-              value: bazarr.kevinnitro.id.vn,bazarr.${LOCAL_DOMAIN}
+              value: bazarr.${PUBLIC_DOMAIN},bazarr.${LOCAL_DOMAIN}
           startupProbe:
             tcpSocket:
               port: http
