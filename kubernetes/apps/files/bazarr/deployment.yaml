@@ -68,7 +68,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /config
-              subPath: upstream
+              subPath: active
             - name: files-data
               mountPath: /data
       volumes:
