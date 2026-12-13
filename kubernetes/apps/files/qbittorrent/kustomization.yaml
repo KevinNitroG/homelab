@@ -5,7 +5,6 @@ kind: Kustomization
 namespace: files
 resources:
   - ./httproute.yaml
-  - ./credentials.secret.sops.yaml
   - ./config.pvc.yaml
   - ./deployment.yaml
   - ./service.yaml
