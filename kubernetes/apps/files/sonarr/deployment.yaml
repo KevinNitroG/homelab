@@ -38,6 +38,8 @@ spec:
               value: info
             - name: SONARR__SERVER__ALLOWEDHOSTS
               value: sonarr.${PUBLIC_DOMAIN},sonarr.${LOCAL_DOMAIN},192.168.28.25,sonarr.files.svc.cluster.local
+            - name: SONARR__SERVER__TRUSTEDNETWORKS
+              value: 10.42.0.0/24
           envFrom:
             - secretRef:
                 name: sonarr-env

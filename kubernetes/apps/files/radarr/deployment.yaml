@@ -38,6 +38,8 @@ spec:
               value: info
             - name: RADARR__SERVER__ALLOWEDHOSTS
               value: radarr.${PUBLIC_DOMAIN},radarr.${LOCAL_DOMAIN},192.168.28.25,radarr.files.svc.cluster.local
+            - name: RADARR__SERVER__TRUSTEDNETWORKS
+              value: 10.42.0.0/24
           envFrom:
             - secretRef:
                 name: radarr-env
