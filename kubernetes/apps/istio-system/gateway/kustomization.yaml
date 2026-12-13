@@ -10,7 +10,6 @@ resources:
   - ./dbgate.authorizationpolicy.yaml
   - ./filebrowser.authorizationpolicy.yaml
   - ./gateway.yaml
-  - ./media.authorizationpolicy.yaml
   - ./metube.authorizationpolicy.yaml
   - ./openclaw.authorizationpolicy.yaml
   - ./prometheus.authorizationpolicy.yaml
