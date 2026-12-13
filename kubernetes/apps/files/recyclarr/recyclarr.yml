@@ -61,6 +61,11 @@ sonarr:
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: -10000
+      - trash_ids:
+          - 07a32f77690263bb9fda1842db7e273f # VOSTFR
+        assign_scores_to:
+          - name: Homelab Anime 1080p+2160p
+            score: 0
 radarr:
   movies:
     base_url: http://radarr.files.svc.cluster.local:7878
@@ -153,3 +158,8 @@ radarr:
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: -10000
+      - trash_ids:
+          - 9172b2f683f6223e3a1846427b417a3d # VOSTFR
+        assign_scores_to:
+          - name: Homelab Anime 1080p+2160p
+            score: 0
