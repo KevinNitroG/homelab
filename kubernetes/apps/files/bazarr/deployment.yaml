@@ -17,27 +17,24 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: kevblink
-      securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
-        fsGroup: 1000
       containers:
         - name: bazarr
-          image: ghcr.io/lavx/bazarr:2.8.0
-          command:
-            - python
-            - docker/supervisor.py
-            - --no-update
-            - --config
-            - /config
+          image: ghcr.io/hotio/bazarr:nightly-1.6.3-beta.54
           ports:
             - name: http
               containerPort: 6767
           env:
             - name: TZ
               value: ${TIMEZONE}
-            - name: BAZARR_ALLOWED_HOSTS
-              value: bazarr.${PUBLIC_DOMAIN},bazarr.${LOCAL_DOMAIN}
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: BAZARR_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-oidc
+                  key: client-secret
           startupProbe:
             httpGet:
               path: /api/system/ping
@@ -71,6 +68,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /config
+              subPath: upstream
             - name: files-data
               mountPath: /data
       volumes:

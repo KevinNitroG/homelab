@@ -8,3 +8,4 @@ resources:
   - ./config.pvc.yaml
   - ./deployment.yaml
   - ./service.yaml
+  - ./oidc.secret.sops.yaml
