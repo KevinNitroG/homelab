@@ -30,6 +30,8 @@ spec:
             - name: http
               containerPort: 7878
           env:
+            - name: TZ
+              value: ${TIMEZONE}
             - name: RADARR__LOG__DBENABLED
               value: "False"
             - name: RADARR__LOG__LEVEL

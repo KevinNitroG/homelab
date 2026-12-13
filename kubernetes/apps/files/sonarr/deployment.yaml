@@ -30,6 +30,8 @@ spec:
             - name: http
               containerPort: 8989
           env:
+            - name: TZ
+              value: ${TIMEZONE}
             - name: SONARR__LOG__DBENABLED
               value: "False"
             - name: SONARR__LOG__LEVEL
