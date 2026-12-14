@@ -50,6 +50,8 @@ spec:
                   key: password
             - name: PGSSLMODE
               value: require
+            - name: PGSSLCERT
+              value: /tmp/postgresql.crt
             - name: BAZARR_OIDC_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
