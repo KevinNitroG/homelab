@@ -260,9 +260,9 @@ All databases use the **plugin method** with Barman Cloud:
 |----------|----------|--------------|
 | `authentik` | `apps/authentik/cnpg/` | `cnpg-authentik` |
 | `kite` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `kite`); former `cnpg-kite` retained |
-| `grafana` | `apps/monitoring/grafana/cnpg/` | `grafana-cnpg-grafana` |
+| `grafana` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `grafana`); former `grafana-cnpg-grafana` retained |
 
-The central `cnpg-cluster` is a single-instance PostgreSQL 18 cluster in `cnpg-system`, with per-app managed roles and `Database` resources. The read-write endpoint is `cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432`. Role credentials originate in `apps/cnpg-system/cluster/roles.secret.sops.yaml` and must also be synchronized to consumer namespace secrets. Its Barman ObjectStore has a distinct archive identity and daily backups. Cluster-wide recovery requires an isolated restore followed by logical extraction for individual databases. The retained `kite/cnpg-kite` source and backups must not be removed without owner approval.
+The central `cnpg-cluster` is a single-instance PostgreSQL 18 cluster in `cnpg-system`, with per-app managed roles and `Database` resources. The read-write endpoint is `cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432`. Role credentials originate in `apps/cnpg-system/cluster/roles.secret.sops.yaml` and must also be synchronized to the relevant consumer secrets; Grafana uses `apps/monitoring/grafana-clustersettings.secrets.sops.yaml` in `flux-system` for Flux substitution. Grafana uses `ssl_mode: require`, which encrypts but does not verify the server hostname. Its Barman ObjectStore has a distinct archive identity and daily backups. Cluster-wide recovery requires an isolated restore followed by logical extraction for individual databases. The retained `kite/cnpg-kite` and `monitoring/grafana-cnpg-grafana` sources and backups must not be removed without owner approval.
 
 ## Dependency Chain
 
