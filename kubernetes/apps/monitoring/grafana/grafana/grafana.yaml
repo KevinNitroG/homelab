@@ -18,6 +18,7 @@ spec:
     database:
       type: postgres
       host: cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432
+      ssl_mode: require
       name: ${GRAFANA_DB_NAME}
       user: ${GRAFANA_DB_USER}
       password: ${GRAFANA_DB_PASSWORD}
