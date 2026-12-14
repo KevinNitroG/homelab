@@ -18,7 +18,6 @@ spec:
   path: kubernetes/apps/authentik/authentik/
   dependsOn:
     - name: default-gatewayapi
-    - name: authentik-cnpg
     - name: cnpg-system-cluster
   decryption:
     provider: sops

@@ -27,7 +27,6 @@ spec:
   dependsOn:
     - name: keda-http
     - name: keda-grant
-    - name: kite-cnpg
     - name: cnpg-system-cluster
   decryption:
     provider: sops

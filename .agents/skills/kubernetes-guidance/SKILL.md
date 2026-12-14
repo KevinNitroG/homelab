@@ -261,8 +261,14 @@ All databases use the **plugin method** with Barman Cloud:
 | `authentik` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `authentik`); former `cnpg-authentik` retained |
 | `kite` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `kite`); former `cnpg-kite` retained |
 | `grafana` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `grafana`); former `grafana-cnpg-grafana` retained |
+| `prowlarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (databases `prowlarr_main`, `prowlarr_log`) |
+| `sonarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (databases `sonarr_main`, `sonarr_log`) |
+| `radarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (databases `radarr_main`, `radarr_log`) |
+| `bazarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `bazarr`) |
 
 The central `cnpg-cluster` is a single-instance PostgreSQL 18 cluster in `cnpg-system`, with per-app managed roles and `Database` resources. The read-write endpoint is `cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432`. Application role credentials originate in `apps/cnpg-system/cluster/roles.secret.sops.yaml` and must also be synchronized to the relevant consumer secrets; Grafana uses `apps/monitoring/grafana-clustersettings.secrets.sops.yaml` and Authentik uses `apps/authentik/authentik-clustersettings.secret.sops.yaml` in `flux-system` for Flux substitution. The `dbgate` superuser is managed by CNPG with credentials in `apps/cnpg-system/cluster/dbgate.secret.sops.yaml`; its saved DbGate connection must be updated separately when the password changes. Grafana and Authentik use `require` TLS mode, which encrypts but does not verify the server certificate or hostname. The central Barman ObjectStore has a distinct archive identity and daily backups. Cluster-wide recovery requires an isolated restore followed by logical extraction for individual databases. The retained `kite/cnpg-kite`, `monitoring/grafana-cnpg-grafana`, and `authentik/cnpg-authentik` sources and backups must not be removed without owner approval. Authentik's source had historical WAL archive failures; its encrypted logical cutover dump provides an additional retained copy, not proof of PITR recovery.
+
+Prowlarr, Sonarr, Radarr and Bazarr use namespace-local encrypted PostgreSQL secrets under `apps/files/<app>/`. Their connections use TLS `require` without guaranteed server identity verification. Their original SQLite files and config PVCs are retained; rolling back after cutover requires preserving or replaying PostgreSQL writes. Sonarr and Radarr SQLite logs were retained but not imported because database logging was disabled.
 
 ## Dependency Chain
 
