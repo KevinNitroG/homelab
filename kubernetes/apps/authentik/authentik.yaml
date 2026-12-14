@@ -19,6 +19,7 @@ spec:
   dependsOn:
     - name: default-gatewayapi
     - name: authentik-cnpg
+    - name: cnpg-system-cluster
   decryption:
     provider: sops
     secretRef:

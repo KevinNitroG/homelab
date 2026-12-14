@@ -5,7 +5,7 @@ authentik:
   error_reporting:
     enabled: false
   postgresql:
-    host: cnpg-authentik-rw
+    host: cnpg-cluster-rw.cnpg-system.svc.cluster.local
     name: authentik
     user: authentik
     password: ${AUTHENTIK_DB_PASSWORD}
