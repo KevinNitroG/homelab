@@ -17,6 +17,7 @@
           title: Services
           sites:
             - title: Kite
+              check-url: http://kite-kite.kite:8080/healthz
               url: https://kite.kevinnitro.id.vn
               icon: sh:kite-kubernetes
             - title: Grafana
@@ -48,6 +49,7 @@
               url: https://authentik.kevinnitro.id.vn
               icon: si:authentik
             - title: DbGate
+              check-url: http://dbgate-dbgate.dbgate:3000/health
               url: https://dbgate.kevinnitro.id.vn
               icon: si:dbeaver
             - title: Ariang
@@ -61,6 +63,7 @@
               url: https://metube.kevinnitro.id.vn
               icon: sh:metube
             - title: Filebrowser
+              check-url: http://filebrowser-filebrowser.files/health
               url: https://filebrowser.kevinnitro.id.vn
               icon: sh:file-browser
             - title: Sonarr
