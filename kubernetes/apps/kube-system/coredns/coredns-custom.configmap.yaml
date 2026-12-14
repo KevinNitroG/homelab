@@ -13,14 +13,14 @@ data:
         hosts {
             ${LAN_IP_1} authentik.${LOCAL_DOMAIN} authentik.${PUBLIC_DOMAIN}
             ${LAN_IP_1} grafana.${LOCAL_DOMAIN} grafana.${PUBLIC_DOMAIN}
-            ${LAN_IP_1} cloudbeaver.${LOCAL_DOMAIN} cloudbeaver.${PUBLIC_DOMAIN}
-            ${LAN_IP_1} keycloak.${LOCAL_DOMAIN} keycloak.${PUBLIC_DOMAIN}
-            ${LAN_IP_1} metube.${LOCAL_DOMAIN} metube.${PUBLIC_DOMAIN}
             ${LAN_IP_1} prometheus.${LOCAL_DOMAIN} prometheus.${PUBLIC_DOMAIN}
-            ${LAN_IP_1} alertmanager.${LOCAL_DOMAIN} alertmanager.${PUBLIC_DOMAIN}
-            ${LAN_IP_1} kite.${LOCAL_DOMAIN} kite.${PUBLIC_DOMAIN}
             ${LAN_IP_1} alloy.${LOCAL_DOMAIN} alloy.${PUBLIC_DOMAIN}
             ${LAN_IP_1} tempo.${LOCAL_DOMAIN} tempo.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} metube.${LOCAL_DOMAIN} metube.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} dbgate.${LOCAL_DOMAIN} dbgate.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} filebrowser.${LOCAL_DOMAIN} filebrowser.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} alertmanager.${LOCAL_DOMAIN} alertmanager.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} kite.${LOCAL_DOMAIN} kite.${PUBLIC_DOMAIN}
             ${LAN_IP_1} openclaw.${LOCAL_DOMAIN} openclaw.${PUBLIC_DOMAIN}
             ${LAN_IP_1} glance.${LOCAL_DOMAIN} glance.${PUBLIC_DOMAIN}
             ${LAN_IP_1} sonarr.${LOCAL_DOMAIN} sonarr.${PUBLIC_DOMAIN}

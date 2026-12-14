@@ -13,15 +13,22 @@ spec:
   dnsNames:
     - alertmanager.${LOCAL_DOMAIN}
     - alloy.${LOCAL_DOMAIN}
+    - tempo.${LOCAL_DOMAIN}
+    - prometheus.${LOCAL_DOMAIN}
     - authentik.${LOCAL_DOMAIN}
     - dbgate.${LOCAL_DOMAIN}
     - filebrowser.${LOCAL_DOMAIN}
     - glance.${LOCAL_DOMAIN}
     - grafana.${LOCAL_DOMAIN}
-    - jellyfin.${LOCAL_DOMAIN}
     - kite.${LOCAL_DOMAIN}
     - metube.${LOCAL_DOMAIN}
     - prometheus.${LOCAL_DOMAIN}
     - rclone.${LOCAL_DOMAIN}
     - redpanda.${LOCAL_DOMAIN}
-    - tempo.${LOCAL_DOMAIN}
+    - sonarr.${LOCAL_DOMAIN}
+    - radarr.${LOCAL_DOMAIN}
+    - prowlarr.${LOCAL_DOMAIN}
+    - bazarr.${LOCAL_DOMAIN}
+    - qbittorrent.${LOCAL_DOMAIN}
+    - jellyfin.${LOCAL_DOMAIN}
+    - openclaw.${LOCAL_DOMAIN}
