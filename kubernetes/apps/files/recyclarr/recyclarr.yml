@@ -9,7 +9,7 @@ sonarr:
     quality_profiles:
       - name: Homelab 1080p+2160p
         upgrade:
-          allowed: false
+          allowed: true
           until_quality: Bluray-2160p
         min_format_score: 0
         qualities:
@@ -30,7 +30,8 @@ sonarr:
         quality_definition:
           type: anime
         upgrade:
-          allowed: false
+          allowed: true
+          until_quality: Bluray-2160p
         min_format_score: 0
         qualities:
           - name: Bluray-2160p
@@ -45,21 +46,40 @@ sonarr:
               - WEBDL-1080p
         reset_unmatched_scores:
           enabled: true
+      - name: Homelab 1080p
+        upgrade:
+          allowed: false
+        min_format_score: 0
+        qualities:
+          - name: Bluray-1080p
+          - name: WEB 1080p
+            qualities:
+              - HDTV-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+        reset_unmatched_scores:
+          enabled: true
     custom_formats:
       - trash_ids:
           - 2016d1676f5ee13a5b7257ff86ac9a93 # SDR
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: 100
+          - name: Homelab 1080p
+            score: 100
       - trash_ids:
           - cddfb4e32db826151d97352b8e37c648 # x264
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: 10
+          - name: Homelab 1080p
+            score: 10
       - trash_ids:
           - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
         assign_scores_to:
           - name: Homelab 1080p+2160p
+            score: -10000
+          - name: Homelab Anime 1080p+2160p
             score: -10000
       - trash_ids:
           - 07a32f77690263bb9fda1842db7e273f # VOSTFR
@@ -102,7 +122,7 @@ radarr:
       - name: Homelab 1080p+2160p
         language: Original
         upgrade:
-          allowed: false
+          allowed: true
           until_quality: Bluray-2160p
         min_format_score: 0
         qualities:
@@ -121,13 +141,28 @@ radarr:
       - trash_id: 722b624f9af1e492284c4bc842153a38
         name: Homelab Anime 1080p+2160p
         upgrade:
-          allowed: false
+          allowed: true
+          until_quality: Bluray-2160p
         min_format_score: 0
         qualities:
           - name: Bluray-2160p
           - name: WEBDL-2160p
           - name: WEBRip-2160p
           - name: HDTV-2160p
+          - name: Bluray-1080p
+          - name: WEB 1080p
+            qualities:
+              - HDTV-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+        reset_unmatched_scores:
+          enabled: true
+      - name: Homelab 1080p
+        language: Original
+        upgrade:
+          allowed: false
+        min_format_score: 0
+        qualities:
           - name: Bluray-1080p
           - name: WEB 1080p
             qualities:
@@ -143,20 +178,28 @@ radarr:
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: 800
+          - name: Homelab 1080p
+            score: 800
       - trash_ids:
           - 9c38ebb7384dada637be8899efa68e6f # SDR
         assign_scores_to:
           - name: Homelab 1080p+2160p
+            score: 100
+          - name: Homelab 1080p
             score: 100
       - trash_ids:
           - 2899d84dc9372de3408e6d8cc18e9666 # x264
         assign_scores_to:
           - name: Homelab 1080p+2160p
             score: 10
+          - name: Homelab 1080p
+            score: 10
       - trash_ids:
           - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
         assign_scores_to:
           - name: Homelab 1080p+2160p
+            score: -10000
+          - name: Homelab Anime 1080p+2160p
             score: -10000
       - trash_ids:
           - 9172b2f683f6223e3a1846427b417a3d # VOSTFR
