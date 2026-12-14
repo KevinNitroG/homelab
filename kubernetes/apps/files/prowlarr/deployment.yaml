@@ -41,7 +41,12 @@ spec:
                   name: prowlarr-postgres
                   key: log-connection-string
             - name: PROWLARR__SERVER__ALLOWEDHOSTS
-              value: prowlarr.${PUBLIC_DOMAIN},prowlarr.${LOCAL_DOMAIN},192.168.28.25,prowlarr.files.svc.cluster.local
+              value: "prowlarr,\
+                prowlarr.files,\
+                prowlarr.files.svc.cluster.local,\
+                prowlarr.${PUBLIC_DOMAIN},\
+                prowlarr.${LOCAL_DOMAIN},\
+                192.168.28.25"
           startupProbe:
             httpGet:
               path: /ping
