@@ -19,6 +19,7 @@ spec:
   dependsOn:
     - name: default-gatewayapi
     - name: grafana-operator-grafana-operator
+    - name: cnpg-system-cluster
   decryption:
     provider: sops
     secretRef:
