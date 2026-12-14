@@ -14,5 +14,6 @@ resources:
   - ./podmonitor.yaml
   - ./prometheusrule.yaml
   - ./r2-credential.secret.sops.yaml
+  - ./dbgate.secret.sops.yaml
   - ./roles.secret.sops.yaml
   - ./scheduledbackup.yaml

@@ -41,6 +41,12 @@ spec:
         - ro
         - r
     roles:
+      - name: dbgate
+        ensure: present
+        login: true
+        superuser: true
+        passwordSecret:
+          name: cnpg-cluster-dbgate-auth
       - name: authentik
         ensure: present
         login: true
