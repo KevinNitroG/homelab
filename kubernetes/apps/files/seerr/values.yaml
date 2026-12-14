@@ -5,3 +5,24 @@ serviceAccount:
 config:
   persistence:
     existingClaim: seerr-config
+probes:
+  # Seerr boots Next.js, runs migrations and loads settings before listening on
+  # :5055, so startup time varies. A startup probe gates the other probes on the
+  # real /api/v1/settings/public health instead of a fixed 60s readiness delay.
+  startupProbe:
+    httpGet:
+      path: /api/v1/settings/public
+      port: http
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 24 # 5s x 24 = 120s startup budget, no readiness wait once up
+  livenessProbe:
+    initialDelaySeconds: 0
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 6
+  readinessProbe:
+    initialDelaySeconds: 0
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3
