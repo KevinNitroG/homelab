@@ -12,11 +12,16 @@ spec:
   prune: true
   wait: true
   dependsOn:
+    - name: cnpg-system-cluster
     - name: files-files-storage
   sourceRef:
     kind: GitRepository
     name: flux-system
   path: ./kubernetes/apps/files/prowlarr
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   postBuild:
     substituteFrom:
       - kind: Secret

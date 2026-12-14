@@ -7,4 +7,5 @@ resources:
   - ./httproute.yaml
   - ./config.pvc.yaml
   - ./deployment.yaml
+  - ./postgres.secret.sops.yaml
   - ./service.yaml
