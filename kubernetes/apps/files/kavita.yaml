@@ -1,0 +1,34 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: files-kavita
+  namespace: flux-system
+spec:
+  interval: 12h
+  retryInterval: 1m
+  timeout: 5m
+  prune: true
+  wait: true
+  healthCheckExprs:
+    - apiVersion: http.keda.sh/v1beta1
+      kind: InterceptorRoute
+      current: "status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')"
+    - apiVersion: keda.sh/v1alpha1
+      kind: ScaledObject
+      current: "status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')"
+      failed: "status.conditions.exists(e, e.type == 'Ready' && e.status == 'False')"
+  dependsOn:
+    - name: files-files-storage
+    - name: keda-http
+    - name: keda-grant
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  path: ./kubernetes/apps/files/kavita
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: clustersetting
+      - kind: ConfigMap
+        name: clustersetting

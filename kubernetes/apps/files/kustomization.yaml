@@ -16,3 +16,5 @@ resources:
   - ./bazarr.yaml
   - ./recyclarr.yaml
   - ./seerr.yaml
+  - ./kavita.yaml
+  - ./shelfmark.yaml

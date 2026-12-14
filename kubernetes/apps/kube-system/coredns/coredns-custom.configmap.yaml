@@ -30,6 +30,8 @@ data:
             ${LAN_IP_1} qbittorrent.${LOCAL_DOMAIN} qbittorrent.${PUBLIC_DOMAIN}
             ${LAN_IP_1} jellyfin.${LOCAL_DOMAIN} jellyfin.${PUBLIC_DOMAIN}
             ${LAN_IP_1} seerr.${LOCAL_DOMAIN} seerr.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} kavita.${LOCAL_DOMAIN} kavita.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} shelfmark.${LOCAL_DOMAIN} shelfmark.${PUBLIC_DOMAIN}
             ${LAN_IP_1} notopia.${PUBLIC_DOMAIN}
             ${LAN_IP_1} notopia-api.${PUBLIC_DOMAIN}
             fallthrough

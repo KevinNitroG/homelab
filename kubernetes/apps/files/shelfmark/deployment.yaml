@@ -1,0 +1,108 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shelfmark
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: shelfmark
+  template:
+    metadata:
+      labels:
+        app: shelfmark
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: kevblink
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      initContainers:
+        - name: media-directories
+          image: busybox:1.38.0
+          command: [sh, -c, "mkdir -p /data/media/books /data/torrents/books"]
+          volumeMounts:
+            - name: files-data
+              mountPath: /data
+      containers:
+        - name: shelfmark
+          image: ghcr.io/calibrain/shelfmark:v1.8.0
+          ports:
+            - name: http
+              containerPort: 8084
+          envFrom:
+            - secretRef:
+                name: shelfmark-credentials
+            - secretRef:
+                name: shelfmark-oidc
+          env:
+            - name: TZ
+              value: ${TIMEZONE}
+            - name: ENABLE_LOGGING
+              value: "false"
+            - name: AUTH_METHOD
+              value: oidc
+            - name: DISABLE_LOCAL_AUTH
+              value: "true"
+            - name: SESSION_COOKIE_SECURE
+              value: "true"
+            - name: ONBOARDING
+              value: "false"
+            - name: OIDC_DISCOVERY_URL
+              value: https://authentik.${PUBLIC_DOMAIN}/application/o/shelfmark/.well-known/openid-configuration
+            - name: OIDC_ADMIN_GROUP
+              value: Shelfmark
+            - name: PROWLARR_ENABLED
+              value: "true"
+            - name: PROWLARR_URL
+              value: http://prowlarr.files.svc.cluster.local:9696
+            - name: PROWLARR_TORRENT_CLIENT
+              value: qbittorrent
+            - name: QBITTORRENT_URL
+              value: http://qbittorrent.files.svc.cluster.local:8080
+            - name: QBITTORRENT_DOWNLOAD_DIR
+              value: /data/torrents/books
+            - name: DIRECT_DOWNLOAD_ENABLED
+              value: "true"
+            - name: AA_MIRROR_URLS
+              value: https://annas-archive.gl
+            - name: INGEST_DIR
+              value: /data/media/books
+            - name: FILE_ORGANIZATION
+              value: organize
+            - name: CALIBRE_WEB_URL
+              value: https://kavita.${PUBLIC_DOMAIN}
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 3Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: files-data
+              mountPath: /data
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: shelfmark-config
+        - name: files-data
+          persistentVolumeClaim:
+            claimName: files-data

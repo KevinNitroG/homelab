@@ -1,0 +1,66 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kavita
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: kavita
+  template:
+    metadata:
+      labels:
+        app: kavita
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: kevblink
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      initContainers:
+        - name: media-directories
+          image: busybox:1.38.0
+          command: [sh, -c, "mkdir -p /data/media/books /data/torrents/books"]
+          volumeMounts:
+            - name: files-data
+              mountPath: /data
+      containers:
+        - name: kavita
+          image: ghcr.io/kareadita/kavita:0.9.1
+          ports:
+            - name: http
+              containerPort: 5000
+          env:
+            - name: TZ
+              value: ${TIMEZONE}
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: config
+              mountPath: /kavita/config
+            - name: files-data
+              mountPath: /books
+              subPath: media/books
+              readOnly: true
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: kavita-config
+        - name: files-data
+          persistentVolumeClaim:
+            claimName: files-data

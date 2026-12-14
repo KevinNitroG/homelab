@@ -1,0 +1,41 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kavita-http
+spec:
+  parentRefs:
+    - name: default
+      namespace: istio-system
+      sectionName: http-wildcard
+    - name: default
+      namespace: istio-system
+      sectionName: http-wildcard-local
+  hostnames: ["kavita.${LOCAL_DOMAIN}", "kavita.${PUBLIC_DOMAIN}"]
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: kavita-https
+spec:
+  parentRefs:
+    - name: default
+      namespace: istio-system
+      sectionName: https-wildcard
+    - name: default
+      namespace: istio-system
+      sectionName: https-wildcard-local
+  hostnames: ["kavita.${LOCAL_DOMAIN}", "kavita.${PUBLIC_DOMAIN}"]
+  rules:
+    - backendRefs:
+        - name: keda-add-ons-http-interceptor-proxy
+          namespace: keda
+          port: 8080
+      timeouts:
+        request: 0s

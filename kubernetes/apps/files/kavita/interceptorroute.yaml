@@ -1,0 +1,20 @@
+---
+apiVersion: http.keda.sh/v1beta1
+kind: InterceptorRoute
+metadata:
+  name: kavita
+spec:
+  target:
+    service: kavita
+    port: 5000
+  rules:
+    - hosts:
+        - kavita.${PUBLIC_DOMAIN}
+        - kavita.${LOCAL_DOMAIN}
+  scalingMetric:
+    concurrency:
+      targetValue: 100
+  timeouts:
+    readiness: 120s
+    request: 0s
+    responseHeader: 0s

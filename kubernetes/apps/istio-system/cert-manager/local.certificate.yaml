@@ -31,4 +31,6 @@ spec:
     - bazarr.${LOCAL_DOMAIN}
     - qbittorrent.${LOCAL_DOMAIN}
     - jellyfin.${LOCAL_DOMAIN}
+    - kavita.${LOCAL_DOMAIN}
+    - shelfmark.${LOCAL_DOMAIN}
     - openclaw.${LOCAL_DOMAIN}

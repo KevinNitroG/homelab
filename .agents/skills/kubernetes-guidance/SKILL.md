@@ -82,6 +82,8 @@ apps/
 │   ├── aria2.yaml, metube.yaml, rclone.yaml
 │   ├── recyclarr/              # Official Helm CronJob, chart values and Sonarr/Radarr profiles
 │   ├── seerr.yaml, seerr/      # Seerr HelmRelease, persistent config, and public/local HTTPRoutes
+│   ├── kavita.yaml, kavita/    # Book reader, config PVC, public/local HTTPRoutes and KEDA
+│   ├── shelfmark.yaml, shelfmark/ # Book search and downloads, shared files-data and Authentik OIDC
 │   └── kustomization.yaml
 │
 ├── glance/                     # Glance dashboard
