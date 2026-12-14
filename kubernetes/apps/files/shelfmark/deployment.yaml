@@ -66,6 +66,8 @@ spec:
               value: qbittorrent
             - name: QBITTORRENT_URL
               value: http://qbittorrent.files.svc.cluster.local:8080
+            - name: QBITTORRENT_CATEGORY
+              value: books
             - name: QBITTORRENT_DOWNLOAD_DIR
               value: /data/torrents/books
             - name: DIRECT_DOWNLOAD_ENABLED
