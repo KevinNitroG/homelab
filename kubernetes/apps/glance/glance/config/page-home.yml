@@ -94,6 +94,10 @@
               check-url: http://jellyfin.files:8096/health
               url: https://jellyfin.kevinnitro.id.vn
               icon: sh:jellyfin
+            - title: Shelfmark
+              check-url: http://shelfmark.files:8084/api/health
+              url: https://shelfmark.kevinnitro.id.vn
+              icon: sh:shelfmark
             - title: Rclone
               check-url: http://rclone-rclone.files:8080/
               url: https://rclone.kevinnitro.id.vn
@@ -113,6 +117,9 @@
           groups:
             - title: Mine
               links:
+                - title: Kavita
+                  url: https://kavita.kevinnitro.id.vn
+                  icon: sh:kavita
                 - title: Kevindex
                   url: https://kevindex.kevinnitro.id.vn/
                   icon: si:cloudflareworkers

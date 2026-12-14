@@ -37,13 +37,22 @@ spec:
             - name: TZ
               value: ${TIMEZONE}
           startupProbe:
-            tcpSocket:
+            httpGet:
+              path: /
               port: http
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
             tcpSocket:
               port: http
+            periodSeconds: 30
+            failureThreshold: 6
           resources:
             requests:
               cpu: 50m
