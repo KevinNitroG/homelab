@@ -30,6 +30,26 @@ spec:
               value: "1000"
             - name: PGID
               value: "1000"
+            - name: POSTGRES_ENABLED
+              value: "true"
+            - name: POSTGRES_HOST
+              value: cnpg-cluster-rw.cnpg-system.svc.cluster.local
+            - name: POSTGRES_PORT
+              value: "5432"
+            - name: POSTGRES_DATABASE
+              value: bazarr
+            - name: POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bazarr-postgres
+                  key: password
+            - name: PGSSLMODE
+              value: require
             - name: BAZARR_OIDC_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
