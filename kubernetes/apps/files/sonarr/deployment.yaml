@@ -36,6 +36,16 @@ spec:
               value: "False"
             - name: SONARR__LOG__LEVEL
               value: info
+            - name: SONARR__POSTGRES__MAINDBCONNECTIONSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-postgres
+                  key: main-connection-string
+            - name: SONARR__POSTGRES__LOGDBCONNECTIONSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: sonarr-postgres
+                  key: log-connection-string
             - name: SONARR__SERVER__ALLOWEDHOSTS
               value: sonarr.${PUBLIC_DOMAIN},sonarr.${LOCAL_DOMAIN},192.168.28.25,sonarr.files.svc.cluster.local
             - name: SONARR__SERVER__TRUSTEDNETWORKS
