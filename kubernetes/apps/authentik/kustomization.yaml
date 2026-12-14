@@ -5,5 +5,4 @@ kind: Kustomization
 resources:
   - ./authentik-clustersettings.secret.sops.yaml
   - ./authentik.yaml
-  - ./cnpg.yaml
   - ./repos/

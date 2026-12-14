@@ -38,11 +38,9 @@ apps/
 │
 ├── authentik/                  # Authentik SSO + PostgreSQL (CNPG)
 │   ├── authentik.yaml          # Flux Kustomization → authentik/authentik/
-│   ├── cnpg.yaml               # Flux Kustomization → authentik/cnpg/
 │   ├── kustomization.yaml      # Kustomize: sets namespace, includes sub-apps + repos
 │   ├── authentik-clustersettings.secret.sops.yaml
 │   ├── authentik/              # HelmRelease, httproute, values, kustomizeconfig
-│   ├── cnpg/                   # CNPG cluster, scheduledbackup, objectstore, secrets
 │   └── repos/                  # HelmRepository (authentik.helm.yaml)
 │
 ├── cert-manager/               # cert-manager + Cloudflare/Local issuers
@@ -124,10 +122,8 @@ apps/
 │
 ├── kite/                       # Kite app + PostgreSQL (CNPG)
 │   ├── kite.yaml               # Flux Kustomization → kite/kite/
-│   ├── cnpg.yaml               # Flux Kustomization → kite/cnpg/
 │   ├── kustomization.yaml
 │   ├── kite/                   # HelmRelease, httproute, SOPS secret, values
-│   ├── cnpg/                   # CNPG cluster, scheduledbackup, objectstore, secrets
 │   └── repos/                  # HelmRepository (kite.oci)
 │
 ├── kube-system/                # Namespace-named infra apps (kube-system)
@@ -146,7 +142,6 @@ apps/
 │   ├── kustomization.yaml
 │   ├── alloy/                  # Grafana Alloy (metrics/logs collection), httproute
 │   ├── grafana/                # Grafana instance + PostgreSQL (CNPG) + dashboards/datasources/folders
-│   │   ├── cnpg/               # CNPG cluster for Grafana
 │   │   ├── dashboard/          # Grafana Dashboard CRDs (14 dashboards)
 │   │   ├── datasource/         # GrafanaDatasource CRDs (prometheus, loki, tempo, alertmanager)
 │   │   ├── folder/             # GrafanaFolder CRDs (kubernetes, logging, monitoring, programming, storage)
@@ -252,21 +247,21 @@ All databases use the **plugin method** with Barman Cloud:
 
 - **Method**: `plugin` (not `barmanObjectStore`)
 - **Plugin**: `barman-cloud.cloudnative-pg.io`
-- **Configuration Location**: `apps/<app>/cnpg/<app>.cluster.yaml`
+- **Configuration Location**: `apps/cnpg-system/cluster/cluster.yaml`
 
 ### Current Databases with CNPG:
 
 | Database | Location | Cluster Name |
 |----------|----------|--------------|
-| `authentik` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `authentik`); former `cnpg-authentik` retained |
-| `kite` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `kite`); former `cnpg-kite` retained |
-| `grafana` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `grafana`); former `grafana-cnpg-grafana` retained |
+| `authentik` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `authentik`) |
+| `kite` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `kite`) |
+| `grafana` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `grafana`) |
 | `prowlarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (databases `prowlarr_main`, `prowlarr_log`) |
 | `sonarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (databases `sonarr_main`, `sonarr_log`) |
 | `radarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (databases `radarr_main`, `radarr_log`) |
 | `bazarr` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `bazarr`) |
 
-The central `cnpg-cluster` is a single-instance PostgreSQL 18 cluster in `cnpg-system`, with per-app managed roles and `Database` resources. The read-write endpoint is `cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432`. Application role credentials originate in `apps/cnpg-system/cluster/roles.secret.sops.yaml` and must also be synchronized to the relevant consumer secrets; Grafana uses `apps/monitoring/grafana-clustersettings.secrets.sops.yaml` and Authentik uses `apps/authentik/authentik-clustersettings.secret.sops.yaml` in `flux-system` for Flux substitution. The `dbgate` superuser is managed by CNPG with credentials in `apps/cnpg-system/cluster/dbgate.secret.sops.yaml`; its saved DbGate connection must be updated separately when the password changes. Grafana and Authentik use `require` TLS mode, which encrypts but does not verify the server certificate or hostname. The central Barman ObjectStore has a distinct archive identity and daily backups. Cluster-wide recovery requires an isolated restore followed by logical extraction for individual databases. The retained `kite/cnpg-kite`, `monitoring/grafana-cnpg-grafana`, and `authentik/cnpg-authentik` sources and backups must not be removed without owner approval. Authentik's source had historical WAL archive failures; its encrypted logical cutover dump provides an additional retained copy, not proof of PITR recovery.
+The central `cnpg-cluster` is a single-instance PostgreSQL 18 cluster in `cnpg-system`, with per-app managed roles and `Database` resources. The read-write endpoint is `cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432`. Application role credentials originate in `apps/cnpg-system/cluster/roles.secret.sops.yaml` and must also be synchronized to the relevant consumer secrets; Grafana uses `apps/monitoring/grafana-clustersettings.secrets.sops.yaml` and Authentik uses `apps/authentik/authentik-clustersettings.secret.sops.yaml` in `flux-system` for Flux substitution. The `dbgate` superuser is managed by CNPG with credentials in `apps/cnpg-system/cluster/dbgate.secret.sops.yaml`; its saved DbGate connection must be updated separately when the password changes. Grafana and Authentik use `require` TLS mode, which encrypts but does not verify the server certificate or hostname. The central Barman ObjectStore has a distinct archive identity and daily backups. Cluster-wide recovery requires an isolated restore followed by logical extraction for individual databases. The retired Kite, Grafana, and Authentik clusters' R2 archives remain; their manifests and encrypted credentials can be recovered from Git history. Authentik's source had historical WAL archive failures, and the encrypted logical cutover dump is not proof of PITR recovery.
 
 Prowlarr, Sonarr, Radarr and Bazarr use namespace-local encrypted PostgreSQL secrets under `apps/files/<app>/`. Their connections use TLS `require` without guaranteed server identity verification. Their original SQLite files and config PVCs are retained; rolling back after cutover requires preserving or replaying PostgreSQL writes. Sonarr and Radarr SQLite logs were retained but not imported because database logging was disabled.
 
@@ -291,8 +286,7 @@ gatewayapi
 cert-manager
 └── cnpg-system
     └── cnpg-system-cnpg → cnpg-system-plugin-barman-cloud
-        └── authentik-cnpg → authentik-authentik (also depends on cnpg-system-cluster)
-        └── kite-cnpg → kite-kite
+        └── cnpg-system-cluster → authentik-authentik, kite-kite, monitoring-grafana
 
 keda-core → keda-http
 kube-system-intel-gpu-plugin → files-jellyfin (Jellyfin requests gpu.intel.com/i915 on kevblink)
@@ -309,7 +303,7 @@ Arrows show dependency ordering, not a complete dependency list. Check each Flux
 |------|----------|
 | Add/modify an app | `apps/<app>/kustomization.yaml` + create Flux Kustomization CRD |
 | Add sub-app | Create `apps/<app>/<sub>/` with manifests, add Flux Kustomization CRD in parent |
-| Configure database backup | `apps/<app>/cnpg/<app>.cluster.yaml` (CNPG cluster spec) |
+| Configure database backup | `apps/cnpg-system/cluster/` (central CNPG cluster) |
 | Add Helm chart | Create `apps/<app>/repos/<chart>.yaml` (HelmRepository) |
 | Add Grafana dashboard | `apps/monitoring/grafana/dashboard/<name>.yaml` |
 | Add Grafana datasource | `apps/monitoring/grafana/datasource/<name>.yaml` |
@@ -372,10 +366,10 @@ sops kubernetes/apps/<app>/<sub>/<file>.sops.yaml
 | Question | Answer |
 |----------|--------|
 | "Where is Kite configured?" | `apps/kite/kite/` (HelmRelease + values) |
-| "Where are Kite backups defined?" | `apps/kite/cnpg/scheduledbackup.yaml` |
+| "Where are Kite backups defined?" | `apps/cnpg-system/cluster/` (shared cluster backup) |
 | "How do I add a new app?" | See "Adding a New App" above |
 | "What gets deployed?" | `cluster/apps.yaml` → `apps/kustomization.yaml` → `apps/<app>/*.yaml` → workload directories |
 | "Where are namespaces defined?" | `cluster/namespaces.yaml` |
 | "Where are shared variables?" | `components/clustersettings/` |
-| "Where is the Grafana database?" | `apps/monitoring/grafana/cnpg/grafana.cluster.yaml` |
+| "Where is the Grafana database?" | `apps/cnpg-system/cluster/` (database `grafana`) |
 | "Which apps use SOPS?" | Apps with `.secret.sops.yaml` files need `decryption` in their Flux Kustomization |
