@@ -6,6 +6,7 @@ authentik:
     enabled: false
   postgresql:
     host: cnpg-cluster-rw.cnpg-system.svc.cluster.local
+    sslmode: require
     name: authentik
     user: authentik
     password: ${AUTHENTIK_DB_PASSWORD}
