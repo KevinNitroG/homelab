@@ -12,6 +12,7 @@ spec:
   prune: true
   wait: true
   dependsOn:
+    - name: cnpg-system-cluster
     - name: files-files-storage
   sourceRef:
     kind: GitRepository

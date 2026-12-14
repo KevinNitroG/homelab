@@ -32,6 +32,16 @@ spec:
           env:
             - name: TZ
               value: ${TIMEZONE}
+            - name: RADARR__POSTGRES__MAINDBCONNECTIONSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres
+                  key: main-connection-string
+            - name: RADARR__POSTGRES__LOGDBCONNECTIONSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: radarr-postgres
+                  key: log-connection-string
             - name: RADARR__LOG__DBENABLED
               value: "False"
             - name: RADARR__LOG__LEVEL
