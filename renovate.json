@@ -109,6 +109,14 @@
       "matchStrings": ["k3s_version:\\s+\"(?<currentValue>v?[\\d.+k3s]+)\""],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "k3s-io/k3s"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)\\.nvim\\.lua$/"],
+      "matchStrings": ["kubernetesVersion\\s*=\\s*\"(?<currentValue>[\\d.]+)\""],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "kubernetes/kubernetes",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
     }
   ],
   "ignorePaths": ["**/*.sops.*", "config/**", "**/.archive/**"]

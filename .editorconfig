@@ -4,3 +4,7 @@ root = true
 trim_trailing_whitespace = true
 indent_style=space
 indent_size=2
+
+[*.lua]
+indent_style=tab
+tab_width = 2
