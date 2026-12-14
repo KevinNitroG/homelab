@@ -8,4 +8,6 @@ resources:
   - ./config.pvc.yaml
   - ./deployment.yaml
   - ./httproute.yaml
+  - ./interceptorroute.yaml
+  - ./scaledobject.yaml
   - ./service.yaml

@@ -1,7 +1,5 @@
 ---
 fullnameOverride: seerr
-service:
-  type: NodePort
 serviceAccount:
   automount: false
 config:

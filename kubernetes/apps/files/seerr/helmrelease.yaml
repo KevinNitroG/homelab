@@ -10,17 +10,6 @@ spec:
   chartRef:
     kind: OCIRepository
     name: seerr
-  postRenderers:
-    - kustomize:
-        patches:
-          - target:
-              version: v1
-              kind: Service
-              name: seerr
-            patch: |-
-              - op: add
-                path: /spec/ports/0/nodePort
-                value: 30080
   valuesFrom:
     - kind: ConfigMap
       name: seerr-helm-values

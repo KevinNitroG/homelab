@@ -7,7 +7,9 @@ resources:
   - ./config.pvc.yaml
   - ./helmrelease.yaml
   - ./httproute.yaml
+  - ./interceptorroute.yaml
   - ./repository.yaml
+  - ./scaledobject.yaml
 configMapGenerator:
   - name: seerr-helm-values
     files:
