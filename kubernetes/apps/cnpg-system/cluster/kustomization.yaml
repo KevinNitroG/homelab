@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://www.schemastore.org/kustomization.json
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cnpg-system
+labels:
+  - pairs:
+      app.kubernetes.io/name: cnpg-cluster
+    includeSelectors: true
+resources:
+  - ./cluster.yaml
+  - ./databases.yaml
+  - ./objectstore.yaml
+  - ./podmonitor.yaml
+  - ./prometheusrule.yaml
+  - ./r2-credential.secret.sops.yaml
+  - ./roles.secret.sops.yaml
+  - ./scheduledbackup.yaml

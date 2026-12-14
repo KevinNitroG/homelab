@@ -1,0 +1,329 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: authentik
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: authentik
+  owner: authentik
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: authentik
+        type: grant
+  schemas:
+    - name: public
+      owner: authentik
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: authentik
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: authentik
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: grafana
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: grafana
+  owner: grafana
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: grafana
+        type: grant
+  schemas:
+    - name: public
+      owner: grafana
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: grafana
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: grafana
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: kite
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: kite
+  owner: kite
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: kite
+        type: grant
+  schemas:
+    - name: public
+      owner: kite
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: kite
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: kite
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: prowlarr-main
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: prowlarr_main
+  owner: prowlarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: prowlarr
+        type: grant
+  schemas:
+    - name: public
+      owner: prowlarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: prowlarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: prowlarr
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: prowlarr-log
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: prowlarr_log
+  owner: prowlarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: prowlarr
+        type: grant
+  schemas:
+    - name: public
+      owner: prowlarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: prowlarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: prowlarr
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr-main
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: sonarr_main
+  owner: sonarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: sonarr
+        type: grant
+  schemas:
+    - name: public
+      owner: sonarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: sonarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: sonarr
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sonarr-log
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: sonarr_log
+  owner: sonarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: sonarr
+        type: grant
+  schemas:
+    - name: public
+      owner: sonarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: sonarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: sonarr
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: radarr-main
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: radarr_main
+  owner: radarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: radarr
+        type: grant
+  schemas:
+    - name: public
+      owner: radarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: radarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: radarr
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: radarr-log
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: radarr_log
+  owner: radarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: radarr
+        type: grant
+  schemas:
+    - name: public
+      owner: radarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: radarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: radarr
+            type: grant
+
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: bazarr
+spec:
+  cluster:
+    name: cnpg-cluster
+  name: bazarr
+  owner: bazarr
+  databaseReclaimPolicy: retain
+  permissions:
+    all:
+      - name: public
+        type: revoke
+      - name: bazarr
+        type: grant
+  schemas:
+    - name: public
+      owner: bazarr
+      permissions:
+        create:
+          - name: public
+            type: revoke
+          - name: bazarr
+            type: grant
+        usage:
+          - name: public
+            type: revoke
+          - name: bazarr
+            type: grant

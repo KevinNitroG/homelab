@@ -1,0 +1,54 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cnpg-cluster-alerts
+spec:
+  groups:
+    - name: cnpg-cluster
+      rules:
+        - alert: CNPGClusterDown
+          expr: cnpg_collector_up{cluster="cnpg-cluster"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: Central PostgreSQL cluster cnpg-cluster is down
+            description: cnpg_collector_up for cluster cnpg-cluster has been 0 for more than 2 minutes.
+
+        - alert: CNPGClusterHighConnections
+          expr: sum(cnpg_backends_total{cluster="cnpg-cluster"}) / max(cnpg_pg_settings_setting{cluster="cnpg-cluster", name="max_connections"}) > 0.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Central PostgreSQL connection usage above 80%
+            description: Active connections on cnpg-cluster exceed 80% of max_connections.
+
+        - alert: CNPGClusterHighStorageUsage
+          expr: kubelet_volume_stats_used_bytes{namespace="cnpg-system", persistentvolumeclaim=~"cnpg-cluster-.*"} / kubelet_volume_stats_capacity_bytes{namespace="cnpg-system", persistentvolumeclaim=~"cnpg-cluster-.*"} > 0.8
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Central PostgreSQL PVC usage above 80%
+            description: PersistentVolumeClaim usage for cnpg-cluster in cnpg-system exceeds 80%.
+
+        - alert: CNPGClusterWALArchiveFailed
+          expr: increase(cnpg_pg_stat_archiver_failed_count{cluster="cnpg-cluster"}[15m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: Central PostgreSQL WAL archive failure detected
+            description: cnpg-cluster recorded WAL archiving failures in the last 15 minutes.
+
+        - alert: CNPGClusterBackupStale
+          expr: (time() - cnpg_collector_last_available_backup_timestamp{cluster="cnpg-cluster"}) > 129600
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Central PostgreSQL backup is stale (>36h)
+            description: No available base backup recorded for cnpg-cluster in the last 36 hours.
