@@ -56,7 +56,9 @@ apps/
 │   ├── kustomization.yaml
 │   └── cloudflare-ddns/        # Deployment + SOPS secret
 │
-├── cnpg-system/                # CloudNativePG operator + Barman plugin
+├── cnpg-system/                # CloudNativePG operator, central cluster + Barman plugin
+│   ├── cluster.yaml            # Flux Kustomization → cnpg-system/cluster/
+│   ├── cluster/                # Shared cluster, databases, roles, backups and monitoring
 │   ├── cnpg.yaml               # Flux Kustomization → cnpg-system/cnpg/
 │   ├── artifacts.yaml          # Flux Kustomization → cnpg-system/artifacts/
 │   ├── plugin-barman-cloud.yaml # Flux Kustomization → cnpg-system/plugin-barman-cloud/
@@ -256,9 +258,11 @@ All databases use the **plugin method** with Barman Cloud:
 
 | Database | Location | Cluster Name |
 |----------|----------|--------------|
-| `authentik` | `apps/authentik/cnpg/` | `authentik-authentik` |
-| `kite` | `apps/kite/cnpg/` | `kite-kite` |
+| `authentik` | `apps/authentik/cnpg/` | `cnpg-authentik` |
+| `kite` | `apps/cnpg-system/cluster/` | `cnpg-cluster` (database `kite`); former `cnpg-kite` retained |
 | `grafana` | `apps/monitoring/grafana/cnpg/` | `grafana-cnpg-grafana` |
+
+The central `cnpg-cluster` is a single-instance PostgreSQL 18 cluster in `cnpg-system`, with per-app managed roles and `Database` resources. The read-write endpoint is `cnpg-cluster-rw.cnpg-system.svc.cluster.local:5432`. Role credentials originate in `apps/cnpg-system/cluster/roles.secret.sops.yaml` and must also be synchronized to consumer namespace secrets. Its Barman ObjectStore has a distinct archive identity and daily backups. Cluster-wide recovery requires an isolated restore followed by logical extraction for individual databases. The retained `kite/cnpg-kite` source and backups must not be removed without owner approval.
 
 ## Dependency Chain
 
