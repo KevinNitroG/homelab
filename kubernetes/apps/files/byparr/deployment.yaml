@@ -35,24 +35,30 @@ spec:
               value: ${TIMEZONE}
             - name: BROWSER_LOCALE
               value: vi-VN
+          # /docs is a lightweight liveness signal. /health runs a full browser
+          # request to google.com (~7s), so it is not suitable for frequent probes.
+          # The port stays closed until the one-time GeoIP warm-up has finished.
           startupProbe:
             httpGet:
-              path: /health
+              path: /docs
               port: http
             periodSeconds: 5
-            # Allow time for the one-time GeoIP database download at startup.
+            timeoutSeconds: 5
+            # Allow up to 10 minutes for the GeoIP database download at startup.
             failureThreshold: 120
           readinessProbe:
             httpGet:
-              path: /health
+              path: /docs
               port: http
             periodSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 3
           livenessProbe:
             httpGet:
-              path: /health
+              path: /docs
               port: http
             periodSeconds: 30
+            timeoutSeconds: 5
             failureThreshold: 6
           resources:
             requests:
