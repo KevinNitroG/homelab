@@ -1,0 +1,78 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: byparr
+spec:
+  selector:
+    matchLabels:
+      app: byparr
+  template:
+    metadata:
+      labels:
+        app: byparr
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: kevblink
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+      containers:
+        - name: byparr
+          image: ghcr.io/thephaseless/byparr:3.1.1
+          ports:
+            - name: http
+              containerPort: 8191
+          env:
+            # Match the timezone used by the rest of the homelab (${TIMEZONE} = Asia/Ho_Chi_Minh).
+            - name: TZ
+              value: ${TIMEZONE}
+            # Pin the browser's timezone/locale to Vietnam instead of deriving them from the egress IP.
+            - name: BROWSER_TIMEZONE
+              value: ${TIMEZONE}
+            - name: BROWSER_LOCALE
+              value: vi-VN
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            # Allow time for the one-time GeoIP database download at startup.
+            failureThreshold: 120
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              memory: 3Gi
+          volumeMounts:
+            # Byparr performs heavy disk I/O: keep shared memory and temp storage in RAM.
+            # Do not put a tmpfs over /cache - it holds the browser baked into the image.
+            - name: shm
+              mountPath: /dev/shm
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi

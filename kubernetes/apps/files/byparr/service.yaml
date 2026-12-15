@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/service.json
+apiVersion: v1
+kind: Service
+metadata:
+  name: byparr
+spec:
+  selector:
+    app: byparr
+  ports:
+    - name: http
+      port: 8191
+      targetPort: http
