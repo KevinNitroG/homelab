@@ -3,3 +3,9 @@ secret/*
 !secret/.gitkeep
 !secret/encrypted_age.agekey
 tmp/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json

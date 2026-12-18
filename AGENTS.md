@@ -40,6 +40,10 @@ Quick reference:
 
 Ansible playbooks and roles are in the `ansible/` directory. Use for host-level configuration, package management, system users, and infrastructure provisioning outside of Kubernetes.
 
+## Terraform
+
+Use root `terraform/` as entrypoint, and have `modules`.
+
 ## SOPS Secrets
 
 This repo uses `sops` with age encryption. Encrypted files match `.sops.yaml` patterns:

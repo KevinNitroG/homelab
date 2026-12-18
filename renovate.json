@@ -33,6 +33,10 @@
   "git-submodules": {
     "enabled": true
   },
+  "terraform": {
+    "enabled": true,
+    "managerFilePatterns": ["terraform/**/*.tf"]
+  },
   "packageRules": [
     {
       "matchManagers": ["git-submodules"],
@@ -113,7 +117,9 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)\\.nvim\\.lua$/"],
-      "matchStrings": ["kubernetesVersion\\s*=\\s*\"(?<currentValue>[\\d.]+)\""],
+      "matchStrings": [
+        "kubernetesVersion\\s*=\\s*\"(?<currentValue>[\\d.]+)\""
+      ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "kubernetes/kubernetes",
       "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
