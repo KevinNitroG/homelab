@@ -108,15 +108,15 @@ radarr:
           max: 208
           preferred: 208
         - name: WEBDL-2160p
-          min: 20
+          min: 10
           max: 208
           preferred: 208
         - name: WEBRip-2160p
-          min: 20
+          min: 10
           max: 208
           preferred: 208
         - name: Bluray-2160p
-          min: 20
+          min: 10
           max: 208
           preferred: 208
     quality_profiles:
