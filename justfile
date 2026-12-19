@@ -26,5 +26,9 @@ add-age-cluster:
 install-k3s:
     curl -sfL https://get.k3s.io | sh -
 
+# Run Recyclarr without waiting for its daily schedule
+sync-recyclarr:
+    kubectl -n files create job --from=cronjob/files-recyclarr recyclarr-manual-$(date +%s)
+
 wol:
     wol -i 192.168.28.255 $KEVBLINK_MAC
