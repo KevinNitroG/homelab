@@ -58,7 +58,7 @@ vim.lsp.config("yamlls", {
 				enable = true,
 				url = "https://schemas.fluxoperator.dev/catalog",
 			},
-			kubernetesVersion = "1.36.1",
+			kubernetesVersion = "1.38.0",
 		},
 	},
 })
