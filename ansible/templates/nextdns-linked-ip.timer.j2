@@ -1,0 +1,10 @@
+[Unit]
+Description=Update NextDNS home linked IP every five minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

@@ -6,6 +6,11 @@ data "nextdns_setup" "home" {
   profile_id = nextdns_profile.home.id
 }
 
+output "home_linked_ip_url" {
+  value     = "https://link-ip.nextdns.io/${nextdns_profile.home.id}/${data.nextdns_setup.home.linked_ip_update_token}"
+  sensitive = true
+}
+
 output "profiles" {
   value = {
     public = {

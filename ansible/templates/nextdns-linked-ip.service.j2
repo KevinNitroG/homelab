@@ -1,0 +1,6 @@
+[Unit]
+Description=Update NextDNS home linked IP
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/curl --config %h/.config/nextdns/linked-ip.curl --ipv4 --fail --silent --show-error --connect-timeout 10 --max-time 30 --retry 4 --retry-delay 10 --retry-max-time 120

@@ -176,8 +176,51 @@ resource "nextdns_denylist" "home" {
 
 resource "nextdns_rewrites" "home" {
   profile_id = nextdns_profile.home.id
-  rewrite {
-    domain = "kevinnitro.id.vn"
-    answer = "192.168.28.25"
+
+  dynamic "rewrite" {
+    for_each = setunion(
+      toset(
+        [
+          for pair in setproduct(
+            [
+              "alertmanager",
+              "alloy",
+              "aria2",
+              "authentik",
+              "bazarr",
+              "dbgate",
+              "filebrowser",
+              "glance",
+              "grafana",
+              "jellyfin",
+              "kavita",
+              "kite",
+              "metube",
+              "openclaw",
+              "prometheus",
+              "prowlarr",
+              "qbittorrent",
+              "radarr",
+              "rclone",
+              "redpanda",
+              "rustfs",
+              "rustfs-api",
+              "seerr",
+              "shelfmark",
+              "sonarr",
+            ],
+            [
+              "kev",
+              "kevinnitro.id.vn",
+            ]
+          ) : "${pair[0]}.${pair[1]}"
+        ]
+      ),
+      toset(["flux-webhook.kevinnitro.id.vn"]),
+    )
+    content {
+      domain = rewrite.value
+      answer = "192.168.28.25"
+    }
   }
 }

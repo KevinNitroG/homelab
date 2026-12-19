@@ -93,6 +93,26 @@ Keys are added only: removing a key or account from these variables, or from
 GitHub, does not revoke a key previously installed. Review GitHub public keys
 before granting access.
 
+### NextDNS home linked IP
+
+Run from the controller after applying the NextDNS Terraform configuration:
+
+```bash
+export NEXTDNS_HOME_LINKED_IP_URL="$(terraform -chdir=../terraform output -raw nextdns_home_linked_ip_url)"
+ansible-playbook playbooks/nextdns-linked-ip.yml
+unset NEXTDNS_HOME_LINKED_IP_URL
+```
+
+Run this from `ansible/`. The playbook enables lingering for the SSH user on
+the `server` hosts and installs a user timer. Run it only on a host behind the
+home network's public IPv4 address; use `--limit` if there are multiple servers.
+It updates immediately after the timer's initial delay and every five minutes,
+with up to four retries at ten-second intervals on transient failures. Check
+`systemctl --user status nextdns-linked-ip.timer` and
+`journalctl --user -u nextdns-linked-ip.service` on the host.
+The URL is a credential: Terraform state and the target user's private curl
+config contain it. Rotate the NextDNS linked-IP token if it has been exposed.
+
 ## Roles
 
 | Role | Purpose | Tags |

@@ -3,17 +3,8 @@ output "nextdns_profiles" {
   value       = module.nextdns.profiles
 }
 
-output "nextdns_setup_guide" {
-  description = "NextDNS connection settings for each profile."
-  value = join("\n\n", [
-    for name, profile in module.nextdns.profiles : <<-EOT
-      ${upper(name)}
-      ID: ${profile.id}
-      DNS-over-TLS/QUIC: ${profile.dns_over_tls_quic}
-      DNS-over-HTTPS: ${profile.dns_over_https}
-      IPv6: ${join(", ", profile.ipv6)}
-      Dedicated IPv4: ${join(", ", profile.ipv4)}
-      Linked-IP IPv4: ${join(", ", profile.linked_ip_servers)}
-    EOT
-  ])
+output "nextdns_home_linked_ip_url" {
+  description = "Private URL for updating the home profile's linked IP."
+  value       = module.nextdns.home_linked_ip_url
+  sensitive   = true
 }

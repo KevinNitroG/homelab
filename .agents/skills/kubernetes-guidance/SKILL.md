@@ -316,6 +316,10 @@ Arrows show dependency ordering, not a complete dependency list. Check each Flux
 
 ### Adding a New App
 
+When adding, changing, or removing a `kev` or `kevinnitro.id.vn` HTTPRoute hostname,
+also synchronize the home rewrites in `terraform/modules/nextdns/home.tf` and
+review the Terraform plan. NextDNS rewrites also apply to descendant names.
+
 1. Create `apps/<app>/kustomization.yaml` with `namespace:` set
 2. Create `apps/<app>/<sub>/` with HelmRelease, values, kustomizeconfig
 3. Create `apps/<app>/<sub>/kustomization.yaml` with resources + configMapGenerator
