@@ -49,6 +49,7 @@ sonarr:
       - name: Homelab 1080p
         upgrade:
           allowed: false
+          until_quality: Bluray-1080p
         min_format_score: 0
         qualities:
           - name: Bluray-1080p
@@ -161,6 +162,7 @@ radarr:
         language: Original
         upgrade:
           allowed: false
+          until_quality: Bluray-1080p
         min_format_score: 0
         qualities:
           - name: Bluray-1080p
