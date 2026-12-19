@@ -44,6 +44,8 @@ Ansible playbooks and roles are in the `ansible/` directory. Use for host-level 
 
 Use root `terraform/` as entrypoint, and have `modules`.
 
+NextDNS: <https://docs.nextdns.io/api-reference/quickstart.md>
+
 ## SOPS Secrets
 
 This repo uses `sops` with age encryption. Encrypted files match `.sops.yaml` patterns:
