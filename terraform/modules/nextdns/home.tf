@@ -216,7 +216,13 @@ resource "nextdns_rewrites" "home" {
           ) : "${pair[0]}.${pair[1]}"
         ]
       ),
-      toset(["flux-webhook.kevinnitro.id.vn"]),
+      toset(
+        [
+          "flux-webhook.kevinnitro.id.vn",
+          "kubernetes.kevinnitro.id.vn",
+          "ssh.kevinnitro.id.vn",
+        ]
+      ),
     )
     content {
       domain = rewrite.value
