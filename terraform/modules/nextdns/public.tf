@@ -141,7 +141,7 @@ resource "nextdns_settings" "public" {
   profile_id              = nextdns_profile.public.id
   anonymized_ecs          = true
   block_page              = true
-  bypass_age_verification = false
+  bypass_age_verification = true
   cache_boost             = true
   cname_flattening        = false
   logs_client_ips         = true
