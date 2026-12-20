@@ -8,5 +8,5 @@ spec:
   interval: 24h
   timeout: 5m
   ref:
-    tag: 9.1.0
+    tag: 9.2.0
   url: oci://ghcr.io/recyclarr/charts/recyclarr
