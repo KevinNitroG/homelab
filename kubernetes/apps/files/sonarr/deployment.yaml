@@ -25,7 +25,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: sonarr
-          image: ghcr.io/home-operations/sonarr:5.0.0.3119
+          image: ghcr.io/home-operations/sonarr:5.0.0.3190
           ports:
             - name: http
               containerPort: 8989
