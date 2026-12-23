@@ -4,7 +4,6 @@ metadata:
   name: mastercookvn
   namespace: flux-system
 spec:
-  suspend: true
   interval: 1h
   url: https://github.com/mastercookvn/mastercookvn.git
   ref:
