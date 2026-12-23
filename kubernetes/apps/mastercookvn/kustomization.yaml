@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - ./source.yaml
   - ./application.yaml
+  - ./receiver.yaml
+  - ./receiver.secret.sops.yaml
