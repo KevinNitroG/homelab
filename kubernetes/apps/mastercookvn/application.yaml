@@ -1,0 +1,25 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: mastercookvn
+  namespace: flux-system
+spec:
+  suspend: true
+  interval: 1h
+  retryInterval: 1m
+  timeout: 10m
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: mastercookvn
+  path: ./deploy
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: clustersetting
+      - kind: ConfigMap
+        name: clustersetting

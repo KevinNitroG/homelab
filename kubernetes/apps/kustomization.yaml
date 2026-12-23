@@ -18,6 +18,7 @@ resources:
   - ./keda/
   - ./kite/
   - ./kube-system/
+  - ./mastercookvn/
   - ./monitoring/
   - ./notopia/
   - ./redpanda/
