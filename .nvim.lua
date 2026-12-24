@@ -52,6 +52,7 @@ vim.lsp.config("yamlls", {
 			schemas = {
 				kubernetes = {
 					"kubernetes/**/*.yaml",
+					"kubectl-edit-*.yaml",
 				},
 			},
 			kubernetesCRDStore = {

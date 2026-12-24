@@ -34,6 +34,8 @@ data:
             ${LAN_IP_1} shelfmark.${LOCAL_DOMAIN} shelfmark.${PUBLIC_DOMAIN}
             ${LAN_IP_1} notopia.${PUBLIC_DOMAIN}
             ${LAN_IP_1} notopia-api.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} mastercookvn.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} mastercookvn-api.${PUBLIC_DOMAIN}
             fallthrough
         }
         forward . /etc/resolv.conf
