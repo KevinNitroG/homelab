@@ -23,7 +23,7 @@ spec:
         kubernetes.io/hostname: kevblink
       containers:
         - name: coredns
-          image: coredns/coredns:1.13.1
+          image: coredns/coredns:1.15.0
           args:
             - -conf
             - /etc/coredns/Corefile
