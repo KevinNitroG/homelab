@@ -5,3 +5,5 @@ kind: Kustomization
 namespace: kube-system
 resources:
   - ./coredns-custom.configmap.yaml
+  - ./coredns-lan.configmap.yaml
+  - ./coredns-lan.deployment.yaml

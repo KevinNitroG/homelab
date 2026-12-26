@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/configmap.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-lan
+  namespace: kube-system
+data:
+  Corefile: |
+    .:53 {
+        errors
+        health :8089
+        ready :8189
+        bind ${LAN_IP_1}
+        cache 300
+        reload
+        forward . tls://45.90.28.251 tls://45.90.30.251 {
+            tls_servername 2e5e88.dns.nextdns.io
+            health_check 10s
+        }
+    }
+
+    ${LOCAL_DOMAIN}:53 ${PUBLIC_DOMAIN}:53 {
+        errors
+        bind ${LAN_IP_1}
+        cache 30
+        forward . 10.43.0.10
+    }
