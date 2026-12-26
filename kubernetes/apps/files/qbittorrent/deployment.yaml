@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: qbittorrent
-          image: ghcr.io/home-operations/qbittorrent:5.3.1
+          image: ghcr.io/home-operations/qbittorrent:5.3.2
           ports:
             - name: http
               containerPort: 8080
