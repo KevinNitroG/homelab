@@ -20,6 +20,9 @@ spec:
       namespace: kite
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
+      namespace: mastercookvn
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
       namespace: redpanda
   to:
     - group: ""
