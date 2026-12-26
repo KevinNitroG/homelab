@@ -194,7 +194,7 @@ The playbooks expect SSH access to target hosts. Update `inventory/hosts.yml`:
 arch_workstation:
   hosts:
     archbox:
-      ansible_host: 192.168.28.100
+      ansible_host: 192.168.28.25
       ansible_user: root
 ```
 
