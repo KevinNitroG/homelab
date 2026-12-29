@@ -42,6 +42,11 @@ alertmanager:
         - matchers:
             - alertname =~ "InfoInhibitor|Watchdog"
           receiver: "null"
+        - matchers:
+            - alertname =~ "CloudflareDDNS.*"
+          receiver: default
+          group_by:
+            - alertname
         - receiver: default
     receivers:
       - name: "null"

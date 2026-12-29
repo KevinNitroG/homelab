@@ -99,5 +99,51 @@ discovery.relabel "pod_logs" {
 
 loki.source.kubernetes "pod_logs" {
 	targets    = discovery.relabel.pod_logs.output
+	forward_to = [loki.process.pod_logs.receiver]
+}
+
+loki.process "pod_logs" {
 	forward_to = [loki.write.loki.receiver]
+
+	stage.match {
+		selector = "{namespace=\"cloudflare-ddns\"} |~ \"(?i)(detection failed|No (IPv4|IPv6) address detected|No global (IPv4|IPv6) address found|All detected addresses were Cloudflare IPs|Could not fetch Cloudflare IP ranges|Failed to (get local|detect local|bind socket|list network interfaces|list interfaces|read /proc/net/if_inet6|build detection client))\""
+
+		stage.metrics {
+			metric.counter {
+				name        = "detection_failures_total"
+				description = "Cloudflare DDNS IP detection failure log lines"
+				prefix      = "cloudflare_ddns_"
+				match_all   = true
+				action      = "inc"
+			}
+		}
+	}
+
+	stage.match {
+		selector = "{namespace=\"cloudflare-ddns\"} |~ \"(?i)(Failed to (list [A-Z0-9]+ records|create [A-Z0-9]+ record|update [A-Z0-9]+ record|delete DNS record)|(Error sending|Exception sending|Unexpected response to) '[^']+' request to '[^']*dns_records)\""
+
+		stage.metrics {
+			metric.counter {
+				name        = "api_failures_total"
+				description = "Cloudflare DDNS DNS API failure log lines"
+				prefix      = "cloudflare_ddns_"
+				match_all   = true
+				action      = "inc"
+			}
+		}
+	}
+
+	stage.match {
+		selector = "{namespace=\"cloudflare-ddns\"} |~ \"(?i)(Failed to look up zone |Could not find zone for domain |(Error sending|Exception sending|Unexpected response to) '[^']+' request to '[^']*zones/[^'/]+')\""
+
+		stage.metrics {
+			metric.counter {
+				name        = "zone_lookup_failures_total"
+				description = "Cloudflare DDNS zone lookup failure log lines"
+				prefix      = "cloudflare_ddns_"
+				match_all   = true
+				action      = "inc"
+			}
+		}
+	}
 }

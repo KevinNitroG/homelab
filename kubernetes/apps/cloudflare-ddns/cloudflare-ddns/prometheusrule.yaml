@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cloudflare-ddns
+spec:
+  groups:
+    - name: cloudflare-ddns
+      rules:
+        - alert: CloudflareDDNSDetectionFailed
+          expr: increase(cloudflare_ddns_detection_failures_total{namespace="cloudflare-ddns"}[10m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: Cloudflare DDNS IP detection failed
+            description: cloudflare-ddns failed to detect the public IP or rejected it as a Cloudflare IP in the last 10 minutes.
+
+        - alert: CloudflareDDNSUpdateFailed
+          expr: increase(cloudflare_ddns_api_failures_total{namespace="cloudflare-ddns"}[10m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: Cloudflare DDNS update failed
+            description: cloudflare-ddns failed to read or write DNS records via the Cloudflare API in the last 10 minutes.
+
+        - alert: CloudflareDDNSZoneLookupFailed
+          expr: increase(cloudflare_ddns_zone_lookup_failures_total{namespace="cloudflare-ddns"}[10m]) > 0
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: Cloudflare DDNS zone lookup failed
+            description: cloudflare-ddns could not look up the Cloudflare zone for a configured domain in the last 10 minutes.

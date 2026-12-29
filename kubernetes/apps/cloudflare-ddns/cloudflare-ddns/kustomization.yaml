@@ -9,4 +9,5 @@ labels:
 resources:
   - ./config.secret.sops.yaml
   - ./deployment.yaml
+  - ./prometheusrule.yaml
 namespace: cloudflare-ddns

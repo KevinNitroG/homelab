@@ -11,17 +11,28 @@ spec:
   template:
     metadata:
       name: cloudflare-ddns-cloudflare-ddns
+      labels:
+        alloy.kevinnitro/scrape: "1"
     spec:
       containers:
         - name: cloudflare-ddns
           image: timothyjmiller/cloudflare-ddns:2.3.1
-          volumeMounts:
-            - name: config
-              mountPath: /config.json
-              subPath: config.json
-              readOnly: true
-      volumes:
-        - name: config
-          secret:
-            secretName: cloudflare-ddns-config
+          env:
+            - name: CLOUDFLARE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cloudflare-ddns-config
+                  key: CLOUDFLARE_API_TOKEN
+            - name: IP4_DOMAINS
+              value: "*.${PUBLIC_DOMAIN}"
+            - name: IP6_PROVIDER
+              value: "none"
+            - name: TTL
+              value: "300"
+            - name: PROXIED
+              value: "false"
+            - name: UPDATE_CRON
+              value: "@every 5m"
+            - name: EMOJI
+              value: "false"
   selector: {}
