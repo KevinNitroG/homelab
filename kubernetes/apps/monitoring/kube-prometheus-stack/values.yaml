@@ -50,6 +50,70 @@ alertmanager:
           - chat_id: -1001790089939
             message_thread_id: 18810
             bot_token_file: /etc/alertmanager/secrets/telegram/bot_token
+            parse_mode: HTML
+            send_resolved: true
+            message: |-
+              <b>[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.alertname }}</b>
+              {{- $firstFingerprint := (index .Alerts 0).Fingerprint -}}
+              {{- range .Alerts }}
+
+              {{- if not (eq .Fingerprint $firstFingerprint) }}
+
+              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              {{- end }}
+
+              {{- if eq .Labels.severity "critical" }}
+              🆘 <b>Severity:</b> <code>CRITICAL</code>
+              {{- else if eq .Labels.severity "error" }}
+              🚨 <b>Severity:</b> <code>ERROR</code>
+              {{- else if eq .Labels.severity "warning" }}
+              ⚠️ <b>Severity:</b> <code>WARNING</code>
+              {{- else if eq .Labels.severity "info" }}
+              ℹ️ <b>Severity:</b> <code>INFO</code>
+              {{- else }}
+              📊 <b>Severity:</b> <code>{{ .Labels.severity }}</code>
+              {{- end }}
+
+              {{- if .Annotations.description }}
+              📝 <b>Description:</b>
+              <pre>{{ .Annotations.description | reReplaceAll "&" "&amp;" | reReplaceAll "<" "&lt;" | reReplaceAll ">" "&gt;" }}</pre>
+              {{- else if .Annotations.summary }}
+              📋 <b>Summary:</b>
+              <pre>{{ .Annotations.summary | reReplaceAll "&" "&amp;" | reReplaceAll "<" "&lt;" | reReplaceAll ">" "&gt;" }}</pre>
+              {{- else if .Annotations.message }}
+              💬 <b>Message:</b>
+              <pre>{{ .Annotations.message | reReplaceAll "&" "&amp;" | reReplaceAll "<" "&lt;" | reReplaceAll ">" "&gt;" }}</pre>
+              {{- else }}
+              🔔 Alert has been triggered
+              {{- end }}
+
+              <b>Alert Details:</b>
+              {{- if .Labels.node }}
+              Node: <code>{{ .Labels.node }}</code>
+              {{- end }}
+              {{- if .Labels.namespace }}
+              Namespace: <code>{{ .Labels.namespace }}</code>
+              {{- end }}
+              {{- if .Labels.pod }}
+              Pod: <code>{{ .Labels.pod }}</code>
+              {{- end }}
+              {{- if .Labels.job }}
+              Job: <code>{{ .Labels.job }}</code>
+              {{- end }}
+              {{- if .Labels.instance }}
+              Instance: <code>{{ .Labels.instance }}</code>
+              {{- end }}
+
+              ⏰ <b>Timeline:</b>
+              {{- if eq .Status "firing" }}
+              🔥 Started: <tg-time unix="{{ .StartsAt.Unix }}" format="wDT">{{ .StartsAt | tz "${TIMEZONE}" | date "2006-01-02 15:04:05 MST" }}</tg-time> (<tg-time unix="{{ .StartsAt.Unix }}" format="r">{{ .StartsAt | since | humanizeDuration }}</tg-time>)
+              {{- else }}
+              ✅ Resolved: <tg-time unix="{{ .EndsAt.Unix }}" format="wDT">{{ .EndsAt | tz "${TIMEZONE}" | date "2006-01-02 15:04:05 MST" }}</tg-time> (<tg-time unix="{{ .EndsAt.Unix }}" format="r">{{ .EndsAt | tz "${TIMEZONE}" | date "15:04:05 MST" }}</tg-time>)
+              🕐 Duration: {{ .StartsAt | since | humanizeDuration }}
+              {{- end }}
+
+              <a href="{{ .GeneratorURL | reReplaceAll "&" "&amp;" | reReplaceAll "\"" "&quot;" }}">Link</a>
+              {{- end }}
   route:
     http:
       enabled: true
