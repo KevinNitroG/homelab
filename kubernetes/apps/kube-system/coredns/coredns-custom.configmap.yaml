@@ -11,6 +11,7 @@ data:
         errors
         cache 30
         hosts {
+            ${LAN_IP_1} kubernetes.${PUBLIC_DOMAIN}
             ${LAN_IP_1} authentik.${LOCAL_DOMAIN} authentik.${PUBLIC_DOMAIN}
             ${LAN_IP_1} grafana.${LOCAL_DOMAIN} grafana.${PUBLIC_DOMAIN}
             ${LAN_IP_1} prometheus.${LOCAL_DOMAIN} prometheus.${PUBLIC_DOMAIN}
