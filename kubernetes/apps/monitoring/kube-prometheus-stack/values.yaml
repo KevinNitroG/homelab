@@ -55,16 +55,17 @@ alertmanager:
           - chat_id: -1001790089939
             message_thread_id: 18810
             bot_token_file: /etc/alertmanager/secrets/telegram/bot_token
+            # Alertmanager uses sendMessage, not sendRichMessage: HTML/MarkdownV2 here has no <hr> or heading tags, so use <b> and a Unicode divider.
             parse_mode: HTML
             send_resolved: true
-            message: |-
+            message: |- # language: gotmpl
               <b>[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.alertname }}</b>
               {{- $firstFingerprint := (index .Alerts 0).Fingerprint -}}
               {{- range .Alerts }}
 
               {{- if not (eq .Fingerprint $firstFingerprint) }}
 
-              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              ━━━━━━━━━━━━
               {{- end }}
 
               {{- if eq .Labels.severity "critical" }}
@@ -111,9 +112,9 @@ alertmanager:
 
               ⏰ <b>Timeline:</b>
               {{- if eq .Status "firing" }}
-              🔥 Started: <tg-time unix="{{ .StartsAt.Unix }}" format="wDT">{{ .StartsAt | tz "${TIMEZONE}" | date "2006-01-02 15:04:05 MST" }}</tg-time> (<tg-time unix="{{ .StartsAt.Unix }}" format="r">{{ .StartsAt | since | humanizeDuration }}</tg-time>)
+              🔥 Started: {{ .StartsAt | tz "${TIMEZONE}" | date "2006-01-02 03:04:05 PM MST" }} (<tg-time unix="{{ .StartsAt.Unix }}" format="r">{{ .StartsAt | since | humanizeDuration }}</tg-time>)
               {{- else }}
-              ✅ Resolved: <tg-time unix="{{ .EndsAt.Unix }}" format="wDT">{{ .EndsAt | tz "${TIMEZONE}" | date "2006-01-02 15:04:05 MST" }}</tg-time> (<tg-time unix="{{ .EndsAt.Unix }}" format="r">{{ .EndsAt | tz "${TIMEZONE}" | date "15:04:05 MST" }}</tg-time>)
+              ✅ Resolved: {{ .EndsAt | tz "${TIMEZONE}" | date "2006-01-02 03:04:05 PM MST" }} (<tg-time unix="{{ .EndsAt.Unix }}" format="r">{{ .EndsAt | tz "${TIMEZONE}" | date "03:04:05 PM MST" }}</tg-time>)
               🕐 Duration: {{ .StartsAt | since | humanizeDuration }}
               {{- end }}
 
