@@ -24,7 +24,7 @@ spec:
                   name: cloudflare-ddns-config
                   key: CLOUDFLARE_API_TOKEN
             - name: IP4_DOMAINS
-              value: "*.${PUBLIC_DOMAIN}"
+              value: "*.${PUBLIC_DOMAIN},kevblink.${PUBLIC_DOMAIN}"
             - name: IP6_PROVIDER
               value: "none"
             - name: TTL
