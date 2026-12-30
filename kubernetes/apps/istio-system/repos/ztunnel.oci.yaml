@@ -9,4 +9,4 @@ spec:
   timeout: 5m
   ref:
     tag: 1.30.9
-  url: oci://gcr.io/istio-release/charts/ztunnel
+  url: oci://ghcr.io/istio/release/charts/ztunnel
