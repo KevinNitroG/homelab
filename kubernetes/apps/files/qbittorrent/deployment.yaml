@@ -31,15 +31,15 @@ spec:
               value: ${TIMEZONE}
           startupProbe:
             tcpSocket:
-              port: 8080
+              port: 8181
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
             tcpSocket:
-              port: 8080
+              port: 8181
           livenessProbe:
             tcpSocket:
-              port: 8080
+              port: 8181
             failureThreshold: 6
           resources:
             requests:
