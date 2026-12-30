@@ -17,6 +17,8 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: kevblink
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
@@ -24,23 +26,20 @@ spec:
       containers:
         - name: qbittorrent
           image: ghcr.io/home-operations/qbittorrent:5.3.2
-          ports:
-            - name: http
-              containerPort: 8080
           env:
             - name: TZ
               value: ${TIMEZONE}
           startupProbe:
             tcpSocket:
-              port: http
+              port: 8080
             periodSeconds: 5
             failureThreshold: 60
           readinessProbe:
             tcpSocket:
-              port: http
+              port: 8080
           livenessProbe:
             tcpSocket:
-              port: http
+              port: 8080
             failureThreshold: 6
           resources:
             requests:
