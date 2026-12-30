@@ -22,7 +22,6 @@ spec:
     - grafana.${LOCAL_DOMAIN}
     - kite.${LOCAL_DOMAIN}
     - metube.${LOCAL_DOMAIN}
-    - prometheus.${LOCAL_DOMAIN}
     - rclone.${LOCAL_DOMAIN}
     - redpanda.${LOCAL_DOMAIN}
     - sonarr.${LOCAL_DOMAIN}
