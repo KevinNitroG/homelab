@@ -194,6 +194,7 @@ resource "nextdns_rewrites" "home" {
               "grafana",
               "jellyfin",
               "kavita",
+              "kevblink",
               "kite",
               "metube",
               "openclaw",

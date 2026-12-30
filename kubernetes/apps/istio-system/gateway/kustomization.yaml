@@ -9,6 +9,8 @@ resources:
   - ./alloy.authorizationpolicy.yaml
   - ./dbgate.authorizationpolicy.yaml
   - ./gateway.yaml
+  - ./kevblink-status.envoyfilter.yaml
+  - ./kevblink-status.httproute.yaml
   - ./metube.authorizationpolicy.yaml
   - ./openclaw.authorizationpolicy.yaml
   - ./prometheus.authorizationpolicy.yaml

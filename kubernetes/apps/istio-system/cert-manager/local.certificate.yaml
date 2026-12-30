@@ -32,5 +32,6 @@ spec:
     - qbittorrent.${LOCAL_DOMAIN}
     - jellyfin.${LOCAL_DOMAIN}
     - kavita.${LOCAL_DOMAIN}
+    - kevblink.${LOCAL_DOMAIN}
     - shelfmark.${LOCAL_DOMAIN}
     - openclaw.${LOCAL_DOMAIN}
