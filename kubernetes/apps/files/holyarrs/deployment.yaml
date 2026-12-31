@@ -50,13 +50,18 @@ spec:
             - name: HOLYARRS_UPDATE_CHECK
               value: "off"
             - name: HOLYARRS_ADDON_UPDATES
-              value: "off"
+              value: "on"
             - name: HOLYARRS_TRACKER_CHECK
               value: "off"
             - name: HOLYARRS_METADATA_MODE
-              value: "off"
+              value: "own"
             - name: HOLYARRS_METRICS
               value: "1"
+            - name: HOLYARRS_TMDB_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: tmdb-key
             - name: HOLYARRS_OWNER_NAME
               valueFrom:
                 secretKeyRef:
