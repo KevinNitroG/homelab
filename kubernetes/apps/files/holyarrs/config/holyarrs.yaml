@@ -12,7 +12,8 @@ downloaders:
   - name: qBittorrent
     kind: qbittorrent
     url: http://qbittorrent.files.svc.cluster.local:8080
-    username: qbittorrent
+    username:
+      from_env: QBIT_USERNAME
     secret:
       from_env: QBIT_PASSWORD
     category: holyarrs

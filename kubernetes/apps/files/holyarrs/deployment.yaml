@@ -76,6 +76,11 @@ spec:
               value: metrics_read
             - name: HOLYARRS_CONFIG_FILE
               value: /config-file/holyarrs.yaml
+            - name: QBIT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: qbit-username
             - name: QBIT_PASSWORD
               valueFrom:
                 secretKeyRef:
