@@ -1,0 +1,165 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: holyarrs
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: holyarrs
+  template:
+    metadata:
+      labels:
+        app: holyarrs
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: holyarrs
+          image: holyarrs/holyarrs:1.4.26
+          securityContext:
+            readOnlyRootFilesystem: true
+          ports:
+            - name: http
+              containerPort: 6262
+          env:
+            - name: TZ
+              value: ${TIMEZONE}
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: HOLYARRS_ALLOWED_HOSTS
+              value: holyarrs.${PUBLIC_DOMAIN},holyarrs.${LOCAL_DOMAIN},holyarrs,holyarrs.files,holyarrs.files.svc.cluster.local
+            - name: HOLYARRS_TRUSTED_PROXIES
+              value: 10.42.0.0/24
+            - name: HOLYARRS_SAVE_PATH
+              value: /data/torrents
+            - name: HOLYARRS_UPDATES
+              value: "off"
+            - name: HOLYARRS_UPDATE_CHECK
+              value: "off"
+            - name: HOLYARRS_ADDON_UPDATES
+              value: "off"
+            - name: HOLYARRS_TRACKER_CHECK
+              value: "off"
+            - name: HOLYARRS_METADATA_MODE
+              value: "off"
+            - name: HOLYARRS_METRICS
+              value: "1"
+            - name: HOLYARRS_OWNER_NAME
+              value: holyarrs
+            - name: HOLYARRS__AUTH__INITIALPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: owner-password
+            - name: HOLYARRS__AUTH__APIKEY
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: metrics-key
+            - name: HOLYARRS_API_KEY_SCOPES
+              value: metrics_read
+            - name: HOLYARRS_CONFIG_FILE
+              value: /config-file/holyarrs.yaml
+            - name: QBIT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: qbit-password
+            - name: JELLYFIN_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: jellyfin-api-key
+            - name: HOLYARRS_OIDC_ENABLED
+              value: "true"
+            - name: HOLYARRS_OIDC_ISSUER
+              value: https://authentik.${PUBLIC_DOMAIN}/application/o/holyarrs/
+            - name: HOLYARRS_OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: oidc-client-id
+            - name: HOLYARRS_OIDC_CLIENT_SECRET_FILE
+              value: /run/secrets/holyarrs-oidc/client-secret
+            - name: HOLYARRS_OIDC_REDIRECT_URL
+              value: https://holyarrs.${PUBLIC_DOMAIN}/api/v1/auth/oidc/callback
+            - name: HOLYARRS_OIDC_ALLOW_JOIN
+              value: "true"
+            - name: HOLYARRS_OIDC_GROUPS_CLAIM
+              value: groups
+            - name: HOLYARRS_OIDC_GROUP_ROLES
+              value: holyarrsAdmin=admin
+            - name: HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK
+              value: "false"
+            - name: HOLYARRS_OIDC_ALLOW_LOOPBACK_HTTP
+              value: "false"
+          startupProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: files-data
+              mountPath: /data
+            - name: config-file
+              mountPath: /config-file
+              readOnly: true
+            - name: holyarrs-oidc
+              mountPath: /run/secrets/holyarrs-oidc
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: holyarrs-config
+        - name: files-data
+          persistentVolumeClaim:
+            claimName: files-data
+        - name: config-file
+          configMap:
+            name: holyarrs-config
+        - name: holyarrs-oidc
+          secret:
+            secretName: holyarrs-oidc
+            items:
+              - key: client-secret
+                path: client-secret
+        - name: tmp
+          emptyDir: {}

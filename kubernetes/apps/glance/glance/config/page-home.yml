@@ -90,6 +90,10 @@
               check-url: http://seerr.files/api/v1/status
               url: https://seerr.kevinnitro.id.vn
               icon: sh:seerr
+            - title: HolyArrs
+              check-url: http://holyarrs.files:6262/ping
+              url: https://holyarrs.kevinnitro.id.vn
+              icon: mdi:movie-open-star
             - title: Jellyfin
               check-url: http://jellyfin.files:8096/health
               url: https://jellyfin.kevinnitro.id.vn

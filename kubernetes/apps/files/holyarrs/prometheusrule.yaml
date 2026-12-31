@@ -1,0 +1,45 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/controlplaneio-fluxcd/schema-catalog/main/catalog/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: holyarrs
+spec:
+  groups:
+    - name: holyarrs
+      rules:
+        - alert: HolyArrsHealthProblems
+          expr: holyarrs_health_problems{level="error"} > 0
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: HolyArrs has open error health problems
+            description: "{{ $value }} open error-level health problem(s) reported by HolyArrs."
+        - alert: HolyArrsHealthWarning
+          expr: holyarrs_health_problems{level="warning"} > 0
+          for: 1h
+          labels:
+            severity: info
+          annotations:
+            summary: HolyArrs has open warning health problems
+            description: "{{ $value }} open warning-level health problem(s) reported by HolyArrs."
+        - alert: HolyArrsDownloadsStuck
+          expr: |
+            sum(holyarrs_downloads{state=~"sent|queued|downloading|stalled|paused"}) > 0
+            and
+            changes(sum(holyarrs_downloads{state=~"sent|queued|downloading|stalled|paused"})[6h:]) == 0
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: HolyArrs active downloads stuck for 6 hours
+            description: "{{ $value }} active HolyArrs download(s) stayed in the same state for 6 hours."
+        - alert: HolyArrsMetricsMissing
+          expr: absent(holyarrs_library_titles)
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: HolyArrs metrics are missing
+            description: "Prometheus has no holyarrs_library_titles metric; check scrape/API key/ServiceMonitor."

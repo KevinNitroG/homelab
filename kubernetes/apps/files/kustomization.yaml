@@ -19,3 +19,4 @@ resources:
   - ./seerr.yaml
   - ./kavita.yaml
   - ./shelfmark.yaml
+  - ./holyarrs.yaml

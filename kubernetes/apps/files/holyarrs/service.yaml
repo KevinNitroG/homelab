@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/service.json
+apiVersion: v1
+kind: Service
+metadata:
+  name: holyarrs
+  labels:
+    app: holyarrs
+spec:
+  selector:
+    app: holyarrs
+  ports:
+    - name: http
+      port: 6262
+      targetPort: http
