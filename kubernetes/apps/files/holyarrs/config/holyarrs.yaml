@@ -37,12 +37,295 @@ media_servers:
     allow_local_network: true
     monitor_playback: false
 
-sources: []
+sources:
+  - name: Knaben
+    format: site
+    site: knaben
+    url: https://api.knaben.org
+    protocol: torrent
+    kinds: [movie, tv, music]
+    use_for: {auto_search: true, feed: true, hand_search: true}
+  - name: The Pirate Bay
+    format: site
+    site: thepiratebay
+    url: https://apibay.org
+    protocol: torrent
+    kinds: [movie, tv, music]
+    use_for: {auto_search: true, feed: true, hand_search: true}
+  - name: YTS
+    format: site
+    site: yts
+    url: https://movies-api.accel.li
+    protocol: torrent
+    kinds: [movie]
+    use_for: {auto_search: true, feed: true, hand_search: true}
+  - name: EZTV
+    format: site
+    site: eztv
+    url: https://eztvx.to
+    protocol: torrent
+    kinds: [tv]
+    use_for: {auto_search: true, feed: true, hand_search: true}
+  - name: SubsPlease
+    format: site
+    site: subsplease
+    url: https://subsplease.org
+    protocol: torrent
+    kinds: [tv]
+    use_for: {auto_search: true, feed: true, hand_search: true}
+  - name: LimeTorrents
+    format: site
+    site: limetorrents
+    url: https://www.limetorrents.fun
+    protocol: torrent
+    kinds: [movie, tv, music]
+    use_for: {auto_search: true, feed: true, hand_search: true}
+  - name: TorrentsCSV
+    format: site
+    site: torrentscsv
+    url: https://torrents-csv.com
+    protocol: torrent
+    kinds: [movie, tv, music]
+    use_for: {auto_search: true, feed: true, hand_search: true}
 
-subtitle_sites: []
+subtitle_sites:
+  - name: YIFY Subtitles
+    kind: yifysubtitles
+    enabled: true
 
 alerts: []
 
+pick_rules:
+  - name: Homelab 1080p+2160p (Movies)
+    kinds: [movie]
+    body:
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: false}
+        - {quality: 720p_web, allowed: false}
+        - {quality: 720p_bluray, allowed: false}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: true}
+        - {quality: 2160p_bluray, allowed: true}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 2160p_bluray
+      traits:
+        - {trait: h264, points: 10}
+        - {trait: dv_no_fallback, points: -10000}
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      min_points: 0
+      size_limits:
+        "1080p_tv": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "1080p_web": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "1080p_bluray": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "2160p_web": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "2160p_bluray": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+      protocol: {prefer: either, wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false}
+      language: {wanted: [], original_ok: true}
+      order: quality_then_points
+      upgrade_min_points: 10
+      proper_policy: {mode: take_any}
+      equal_steps: [[1080p_tv, 1080p_web]]
+  - name: Homelab Anime 1080p+2160p (Movies)
+    kinds: [movie]
+    body:
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: false}
+        - {quality: 720p_web, allowed: false}
+        - {quality: 720p_bluray, allowed: false}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: true}
+        - {quality: 2160p_bluray, allowed: true}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 2160p_bluray
+      traits:
+        - {trait: h264, points: 10}
+        - {trait: dv_no_fallback, points: -10000}
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      min_points: 0
+      size_limits:
+        "1080p_tv": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "1080p_web": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "1080p_bluray": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "2160p_web": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "2160p_bluray": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+      protocol: {prefer: either, wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false}
+      language: {wanted: [], original_ok: true}
+      order: quality_then_points
+      upgrade_min_points: 10
+      proper_policy: {mode: take_any}
+      equal_steps: [[1080p_tv, 1080p_web]]
+  - name: Homelab 1080p (Movies)
+    kinds: [movie]
+    body:
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: false}
+        - {quality: 720p_web, allowed: false}
+        - {quality: 720p_bluray, allowed: false}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: false}
+        - {quality: 2160p_bluray, allowed: false}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 1080p_web
+      traits:
+        - {trait: h264, points: 10}
+        - {trait: dv_no_fallback, points: -10000}
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      min_points: 0
+      size_limits:
+        "1080p_tv": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "1080p_web": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+        "1080p_bluray": {min: 10485760, max: 218103808, preferred: 218103808, per_minute: true}
+      protocol: {prefer: either, wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false}
+      language: {wanted: [], original_ok: true}
+      order: quality_then_points
+      upgrade_min_points: 10
+      proper_policy: {mode: take_any}
+      equal_steps: [[1080p_tv, 1080p_web]]
+  - name: Homelab 1080p+2160p (Shows)
+    kinds: [show]
+    body:
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: false}
+        - {quality: 720p_web, allowed: false}
+        - {quality: 720p_bluray, allowed: false}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: true}
+        - {quality: 2160p_bluray, allowed: true}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 2160p_bluray
+      traits:
+        - {trait: h264, points: 10}
+        - {trait: dv_no_fallback, points: -10000}
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      min_points: 0
+      size_limits: {}
+      protocol: {prefer: either, wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false}
+      language: {wanted: [], original_ok: true}
+      order: quality_then_points
+      upgrade_min_points: 10
+      proper_policy: {mode: take_any}
+      equal_steps: [[1080p_tv, 1080p_web]]
+  - name: Homelab Anime 1080p+2160p (Shows)
+    kinds: [show]
+    body:
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: false}
+        - {quality: 720p_web, allowed: false}
+        - {quality: 720p_bluray, allowed: false}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: true}
+        - {quality: 2160p_bluray, allowed: true}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 2160p_bluray
+      traits:
+        - {trait: h264, points: 10}
+        - {trait: dv_no_fallback, points: -10000}
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      min_points: 0
+      size_limits: {}
+      protocol: {prefer: either, wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false}
+      language: {wanted: [], original_ok: true}
+      order: quality_then_points
+      upgrade_min_points: 10
+      proper_policy: {mode: take_any}
+      equal_steps: [[1080p_tv, 1080p_web]]
+  - name: Homelab 1080p (Shows)
+    kinds: [show]
+    body:
+      steps:
+        - {quality: cam, allowed: false}
+        - {quality: telesync, allowed: false}
+        - {quality: sd_tv, allowed: false}
+        - {quality: sd_dvd, allowed: false}
+        - {quality: 720p_tv, allowed: false}
+        - {quality: 720p_web, allowed: false}
+        - {quality: 720p_bluray, allowed: false}
+        - {quality: 1080p_tv, allowed: true}
+        - {quality: 1080p_web, allowed: true}
+        - {quality: 1080p_bluray, allowed: true}
+        - {quality: 1080p_remux, allowed: false}
+        - {quality: 2160p_web, allowed: false}
+        - {quality: 2160p_bluray, allowed: false}
+        - {quality: 2160p_remux, allowed: false}
+      good_enough_at: 1080p_web
+      traits:
+        - {trait: h264, points: 10}
+        - {trait: dv_no_fallback, points: -10000}
+      must_have: []
+      never: [sample, executable, password_protected, disc_image, hardcoded_subs, 3d, cam, telesync]
+      min_points: 0
+      size_limits: {}
+      protocol: {prefer: either, wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false}
+      language: {wanted: [], original_ok: true}
+      order: quality_then_points
+      upgrade_min_points: 10
+      proper_policy: {mode: take_any}
+      equal_steps: [[1080p_tv, 1080p_web]]
+
 settings:
   naming: {}
-  title-defaults: {}
+  subtitles:
+    languages:
+      - language: vi
+        hearing_impaired: normal
+        forced: false
+      - language: en
+        hearing_impaired: normal
+        forced: false
+  title-defaults:
+    movie:
+      library_folder_id: {id_of_folder: /data/media/movies}
+      pick_rules_id: {id_of_pick_rules: Homelab 1080p+2160p (Movies)}
+      keep_up_to_date: true
+      search_on_add: true
+      four_k: false
+      four_k_library_folder_id: 0
+      four_k_pick_rules_id: 0
+    show:
+      library_folder_id: {id_of_folder: /data/media/tv}
+      pick_rules_id: {id_of_pick_rules: Homelab 1080p+2160p (Shows)}
+      keep_up_to_date: true
+      search_on_add: false
+      four_k: false
+      four_k_library_folder_id: 0
+      four_k_pick_rules_id: 0
