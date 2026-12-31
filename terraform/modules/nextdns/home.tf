@@ -192,6 +192,7 @@ resource "nextdns_rewrites" "home" {
               "filebrowser",
               "glance",
               "grafana",
+              "holyarrs",
               "jellyfin",
               "kavita",
               "kevblink",

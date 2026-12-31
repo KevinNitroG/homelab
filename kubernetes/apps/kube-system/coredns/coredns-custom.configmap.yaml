@@ -30,6 +30,7 @@ data:
             ${LAN_IP_1} bazarr.${LOCAL_DOMAIN} bazarr.${PUBLIC_DOMAIN}
             ${LAN_IP_1} qbittorrent.${LOCAL_DOMAIN} qbittorrent.${PUBLIC_DOMAIN}
             ${LAN_IP_1} jellyfin.${LOCAL_DOMAIN} jellyfin.${PUBLIC_DOMAIN}
+            ${LAN_IP_1} holyarrs.${LOCAL_DOMAIN} holyarrs.${PUBLIC_DOMAIN}
             ${LAN_IP_1} seerr.${LOCAL_DOMAIN} seerr.${PUBLIC_DOMAIN}
             ${LAN_IP_1} kavita.${LOCAL_DOMAIN} kavita.${PUBLIC_DOMAIN}
             ${LAN_IP_1} kevblink.${LOCAL_DOMAIN} kevblink.${PUBLIC_DOMAIN}
