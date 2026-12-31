@@ -92,6 +92,12 @@ subtitle_sites:
   - name: YIFY Subtitles
     kind: yifysubtitles
     enabled: true
+  - name: Gestdown
+    kind: gestdown
+    enabled: true
+  - name: TVsubtitles
+    kind: tvsubtitles
+    enabled: true
 
 alerts: []
 
