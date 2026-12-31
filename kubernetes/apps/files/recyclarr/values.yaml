@@ -4,7 +4,7 @@ controller:
   kind: CronJob
 cronJob:
   schedule: "0 3 * * *"
-  suspend: true
+  suspend: false
   backoffLimit: 2
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
