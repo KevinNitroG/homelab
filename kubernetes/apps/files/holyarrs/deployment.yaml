@@ -111,7 +111,7 @@ spec:
             - name: HOLYARRS_OIDC_GROUP_ROLES
               value: holyarrsAdmin=admin
             - name: HOLYARRS_OIDC_ALLOW_LOCAL_NETWORK
-              value: "false"
+              value: "true"
             - name: HOLYARRS_OIDC_ALLOW_LOOPBACK_HTTP
               value: "false"
           startupProbe:
