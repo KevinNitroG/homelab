@@ -6,10 +6,13 @@ namespace: files
 resources:
   - ./httproute.yaml
   - ./config.pvc.yaml
-  - ./configmap.yaml
   - ./deployment.yaml
   - ./service.yaml
   - ./servicemonitor.yaml
   - ./prometheusrule.yaml
   - ./secret.sops.yaml
   - ./oidc.secret.sops.yaml
+configMapGenerator:
+  - name: holyarrs-config
+    files:
+      - holyarrs.yaml=./config/holyarrs.yaml
