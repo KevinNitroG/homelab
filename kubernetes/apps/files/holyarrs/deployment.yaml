@@ -17,6 +17,7 @@ spec:
       labels:
         app: holyarrs
     spec:
+      enableServiceLinks: false
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
@@ -57,7 +58,10 @@ spec:
             - name: HOLYARRS_METRICS
               value: "1"
             - name: HOLYARRS_OWNER_NAME
-              value: holyarrs
+              valueFrom:
+                secretKeyRef:
+                  name: holyarrs-secrets
+                  key: owner-name
             - name: HOLYARRS__AUTH__INITIALPASSWORD
               valueFrom:
                 secretKeyRef:
