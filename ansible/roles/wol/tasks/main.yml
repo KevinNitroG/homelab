@@ -1,0 +1,72 @@
+---
+- name: Install ethtool
+  community.general.pacman:
+    name: ethtool
+    state: present
+
+- name: Find NetworkManager connection for {{ wol_interface }}
+  ansible.builtin.command:
+    argv:
+      - nmcli
+      - -g
+      - GENERAL.CONNECTION
+      - device
+      - show
+      - "{{ wol_interface }}"
+  register: wol_connection
+  changed_when: false
+
+- name: Require an active NetworkManager connection
+  ansible.builtin.assert:
+    that:
+      - wol_connection.stdout | trim | length > 0
+    fail_msg: "No active NetworkManager connection for {{ wol_interface }}."
+
+- name: Read NetworkManager Wake-on-LAN setting
+  ansible.builtin.command:
+    argv:
+      - nmcli
+      - -g
+      - 802-3-ethernet.wake-on-lan
+      - connection
+      - show
+      - "{{ wol_connection.stdout | trim }}"
+  register: wol_nm_setting
+  changed_when: false
+
+- name: Configure NetworkManager Wake-on-LAN
+  ansible.builtin.command:
+    argv:
+      - nmcli
+      - connection
+      - modify
+      - "{{ wol_connection.stdout | trim }}"
+      - 802-3-ethernet.wake-on-lan
+      - "{{ wol_mode }}"
+  when: wol_nm_setting.stdout | trim != wol_mode
+  changed_when: true
+
+- name: Read current Wake-on-LAN state
+  ansible.builtin.command:
+    argv:
+      - ethtool
+      - "{{ wol_interface }}"
+  register: wol_ethtool
+  changed_when: false
+
+- name: Verify interface supports magic-packet Wake-on-LAN
+  ansible.builtin.assert:
+    that:
+      - wol_ethtool.stdout | regex_search('(?m)^\s*Supports Wake-on:.*g') is not none
+    fail_msg: "{{ wol_interface }} does not support magic-packet Wake-on-LAN."
+
+- name: Enable Wake-on-LAN on the interface
+  ansible.builtin.command:
+    argv:
+      - ethtool
+      - -s
+      - "{{ wol_interface }}"
+      - wol
+      - g
+  when: wol_ethtool.stdout | regex_search('(?m)^\s*Wake-on:\s+g\s*$') is none
+  changed_when: true

@@ -19,6 +19,7 @@ ansible/
 │   └── flux.yml             # Flux bootstrap
 ├── roles/
 │   ├── base/                # System basics (timezone, SSH, sudo)
+│   ├── wol/                 # Wake-on-LAN (NetworkManager + ethtool)
 │   ├── packages/            # Package installation (pacman + yay)
 │   ├── yay/                 # AUR helper setup
 │   ├── chaotic_aur/         # Chaotic AUR repository
@@ -52,6 +53,7 @@ ansible-galaxy collection install -r requirements.yml
 ansible-playbook playbooks/arch.yml -i inventory/hosts.yml
 
 # Run specific tags
+ansible-playbook playbooks/arch.yml -i inventory/hosts.yml --tags "wol"
 ansible-playbook playbooks/arch.yml -i inventory/hosts.yml --tags "packages,shell"
 ansible-playbook playbooks/arch.yml -i inventory/hosts.yml --tags "yay,chaotic_aur"
 ansible-playbook playbooks/arch.yml -i inventory/hosts.yml --tags "tmux,neovim"
@@ -61,6 +63,12 @@ ansible-playbook playbooks/arch.yml -i inventory/hosts.yml --tags "tmux,neovim"
 
 ```bash
 ansible-playbook playbooks/site.yml -i inventory/hosts.yml
+```
+
+### Wake-on-LAN
+
+```bash
+ansible-playbook playbooks/wol.yml
 ```
 
 ### SSH Authorized Keys
@@ -118,6 +126,7 @@ config contain it. Rotate the NextDNS linked-IP token if it has been exposed.
 | Role | Purpose | Tags |
 |------|---------|------|
 | `base` | Timezone, SSH, sudo config | `base`, `system` |
+| `wol` | Wake-on-LAN via NetworkManager and ethtool | `wol`, `system` |
 | `yay` | AUR helper installation | `yay`, `aur` |
 | `chaotic_aur` | Chaotic AUR repo setup | `chaotic_aur`, `repo` |
 | `packages` | System packages via pacman/yay | `packages`, `apps` |
@@ -128,6 +137,21 @@ config contain it. Rotate the NextDNS linked-IP token if it has been exposed.
 | `openclaw` | AI agent plugins/config | `openclaw`, `ai` |
 
 ## Variables
+
+### Wake-on-LAN
+
+The `wol` role configures NetworkManager to keep Wake-on-LAN
+(`802-3-ethernet.wake-on-lan magic`) on `wol_interface` (default `enp1s0`) and
+enables magic-packet wake immediately with `ethtool`. Override the interface
+in inventory if needed:
+
+```yaml
+wol_interface: enp1s0
+```
+
+WoL from a fully powered-off state also requires the motherboard/UEFI to keep
+the NIC powered (disable ErP/EuP and enable PCI-E wake / Wake-on-LAN). BIOS
+settings cannot be changed from Ansible.
 
 ### Customizing Packages
 

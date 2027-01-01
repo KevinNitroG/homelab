@@ -1,0 +1,3 @@
+---
+wol_interface: enp1s0
+wol_mode: magic

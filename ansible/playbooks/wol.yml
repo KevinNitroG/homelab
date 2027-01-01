@@ -1,0 +1,7 @@
+---
+- name: Configure Wake-on-LAN
+  hosts: server
+  become: true
+  roles:
+    - role: wol
+      tags: [wol]
