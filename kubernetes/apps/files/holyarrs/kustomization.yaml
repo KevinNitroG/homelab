@@ -9,7 +9,7 @@ resources:
   - ./deployment.yaml
   - ./service.yaml
   - ./servicemonitor.yaml
-  - ./prometheusrule.yaml
+  # - ./prometheusrule.yaml
   - ./secret.sops.yaml
   - ./oidc.secret.sops.yaml
 configMapGenerator:
