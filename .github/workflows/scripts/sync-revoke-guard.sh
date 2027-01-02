@@ -11,7 +11,7 @@ curl -fsSL "$normal_url" -o "$tmp/normal.raw"
 curl -fsSL "$enhanced_url" -o "$tmp/enhanced.raw"
 
 for kind in normal enhanced; do
-  sed -E 's/[[:space:]]//g' "$tmp/$kind.raw" | grep -vE '^(#|$)' | sort -u > "$tmp/$kind.txt"
+  sed -E 's/[[:space:]]//g' "$tmp/$kind.raw" | grep -vE '^(#|$)' | LC_ALL=C sort -u > "$tmp/$kind.txt"
   test -s "$tmp/$kind.txt" || { echo "empty $kind domain list" >&2; exit 1; }
   if grep -vqE '^[A-Za-z0-9._-]+$' "$tmp/$kind.txt"; then
     echo "invalid domain in $kind list" >&2
