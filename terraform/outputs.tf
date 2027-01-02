@@ -1,6 +1,7 @@
 output "nextdns_profiles" {
   description = "NextDNS profile IDs and connection endpoints."
   value       = module.nextdns.profiles
+  sensitive   = true
 }
 
 output "nextdns_home_linked_ip_url" {

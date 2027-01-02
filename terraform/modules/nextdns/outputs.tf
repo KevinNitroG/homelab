@@ -16,6 +16,7 @@ output "home_linked_ip_url" {
 }
 
 output "profiles" {
+  sensitive = true
   value = {
     public = {
       id                = nextdns_profile.public.id
