@@ -8,5 +8,5 @@ spec:
   interval: 24h
   timeout: 5m
   ref:
-    tag: 1.30.9
+    tag: 1.32.2
   url: oci://ghcr.io/istio/release/charts/base
