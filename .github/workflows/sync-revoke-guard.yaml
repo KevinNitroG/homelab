@@ -1,0 +1,36 @@
+name: Sync RevokeGuard Domains
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-revoke-guard
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Fetch domains
+        run: bash .github/workflows/scripts/sync-revoke-guard.sh terraform/revoke-guard.auto.tfvars.json
+
+      - name: Commit changes
+        run: |
+          git add terraform/revoke-guard.auto.tfvars.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git commit -m "chore(terraform): sync revoke guard domains"
+          git push origin HEAD:main

@@ -166,7 +166,11 @@ resource "nextdns_allowlist" "home" {
 resource "nextdns_denylist" "home" {
   profile_id = nextdns_profile.home.id
   dynamic "domain" {
-    for_each = local.home_denylist
+    for_each = merge(
+      local.home_denylist,
+      { for domain in var.revoke_guard_normal_domains : domain => true },
+      { for domain in var.revoke_guard_enhanced_domains : domain => true },
+    )
     content {
       id     = domain.key
       active = domain.value
